@@ -159,3 +159,8 @@ Each entry: what happened → fix applied (or open).
 - Failed cells left no evidence (project wiped, test counts not stored) → `fail_reason`, `tests_*`, `regression_*`, `logs_dir` columns and per-cell saved logs (fixed).
 - opencode planner still sometimes reads `.pi/executor.md` (`rules_ok=false`); the brief now forbids it, enforcement stays the rules check (Open: watch rate).
 - The harness `--lint` runs a task's check against current code, so a check that exercises the bug under repair (hang) takes minutes → keep such checks short or accept the wait (Open).
+
+## 2026-10-24 accept-bash
+- acceptance ran in cmd.exe so POSIX `! grep`/`test`/`rm` failed → fixed: Git Bash used when found (`find_bash`, `[bash, "-c", cmd]`).
+- lint POSIX error now only when bash missing → fixed: win32 error gated on `not find_bash()`.
+- WSL `System32\bash.exe` deliberately skipped → Open: no Git Bash and WSL only -> cmd.exe.
