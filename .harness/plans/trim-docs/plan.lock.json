@@ -1,0 +1,6 @@
+{
+  ".harness/plans/trim-docs/tasks.json": "aefcf27aafc0f525ba0d0c3a50e71be38b087045e617cd79cebe2ed44bfa501e",
+  ".harness/plans/trim-docs/checks/check_t1.py": "7059a87785dca9370ae2a3d028178e5ac0083f0d0ee569388cdd750597f10bfe",
+  ".harness/plans/trim-docs/checks/check_t2.py": "d17cfaa66f0d54979f46570a122e97acbce8b020b091bdcfcea4785ad44bd991",
+  ".harness/plans/trim-docs/checks/check_t3.py": "63d107bad78f981a828fa5fbced30b4f660a15377fc5624eebd18cf0832ce760"
+}
