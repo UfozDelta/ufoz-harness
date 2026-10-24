@@ -1,0 +1,18 @@
+{
+  "slug": "accept-bash",
+  "task": "T3",
+  "result": "pass",
+  "attempts": 1,
+  "repairs": 0,
+  "exec_s": 21.7,
+  "accept_s": 10.0,
+  "retry_s": 0.0,
+  "tokens": {
+    "input": 6111,
+    "output": 3066,
+    "reasoning": 1954,
+    "cache_read": 72501,
+    "cache_write": 0,
+    "cost": 0.0315444
+  }
+}
