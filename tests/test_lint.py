@@ -67,9 +67,18 @@ def test_shared_files_without_dep_warns_but_passes(tmp_path, capsys):
 
 def test_posix_negation_after_and_is_an_error_on_windows(tmp_path, capsys, monkeypatch):
     monkeypatch.setattr(lint_mod.sys, "platform", "win32")
+    monkeypatch.setattr(lint_mod, "find_bash", lambda: None)
     plan_dir = make_plan(tmp_path, "## T1\n")
     tasks = [{"id": "T1", "files": ["src/a.py"], "acceptance": "python a.py && ! grep x a.py"}]
     assert lint_mod.lint(plan_dir, tasks, passed=set()) == 1
     assert "acceptance starts with POSIX '!'" in capsys.readouterr().out
     ok = [{"id": "T1", "files": ["src/a.py"], "acceptance": 'python -c "a = 1; test = 2"'}]
     assert lint_mod.lint(plan_dir, ok, passed=set()) == 0
+
+
+def test_posix_negation_allowed_when_bash_found(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(lint_mod.sys, "platform", "win32")
+    monkeypatch.setattr(lint_mod, "find_bash", lambda: "bash")
+    plan_dir = make_plan(tmp_path, "## T1\n")
+    tasks = [{"id": "T1", "files": ["src/a.py"], "acceptance": "python a.py && ! grep x a.py"}]
+    assert lint_mod.lint(plan_dir, tasks, passed=set()) == 0

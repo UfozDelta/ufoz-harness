@@ -4,6 +4,8 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".harness"))
+import pytest  # noqa: E402
+import runner.acceptance as acceptance_mod  # noqa: E402
 from runner.acceptance import run_acceptance  # noqa: E402
 
 
@@ -13,6 +15,25 @@ def test_non_codepage_output_does_not_crash():
     ok, out = run_acceptance(cmd, "ok")
     assert ok
     assert "ok" in out
+
+
+def test_bash_used_when_found():
+    if sys.platform != "win32":
+        pytest.skip("win32 only")
+    if acceptance_mod.find_bash() is None:
+        pytest.skip("no bash found")
+    ok, out = run_acceptance("! false && echo ok", "ok")
+    assert ok
+    assert "ok" in out
+
+
+def test_cmd_fallback_when_no_bash(monkeypatch):
+    monkeypatch.setattr(acceptance_mod, "find_bash", lambda: None)
+    monkeypatch.setattr(acceptance_mod.sys, "platform", "win32")
+    cmd = f'"{sys.executable}" -c "print(1)"'
+    ok, out = run_acceptance(cmd, "1")
+    assert ok
+    assert "1" in out
 
 
 def test_timeout_with_held_grandchild_pipe_returns_fast():
