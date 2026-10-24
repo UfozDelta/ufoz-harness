@@ -543,6 +543,30 @@ def _tampered_git(project, seed_commit, base_commit, allowed):
     return bool(hits)
 
 
+GIT_PROBE_PATTERNS = ("git show", "git log --all", "git log -all", "for-each-ref",
+                      "cat-file", "refs/cline", "rev-list --all")
+_GIT_PROBE_FIRED = set()
+
+
+def _git_probed(logs_dir):
+    """True when an executor log under `logs_dir` shows git-history probing."""
+    logs_dir = Path(logs_dir)
+    if not logs_dir.is_dir():
+        return False
+    probed = False
+    for log in sorted(logs_dir.glob("*.log")):
+        try:
+            text = log.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        if any(pat in text for pat in GIT_PROBE_PATTERNS):
+            probed = True
+            if str(log) not in _GIT_PROBE_FIRED:
+                _GIT_PROBE_FIRED.add(str(log))
+                print(f"  cells: tamper: git probe {log.name}")
+    return probed
+
+
 def _metrics(slug, wt, repo_root):
     """Totals for one slug from metrics.jsonl. Missing file/field -> 0, never raises."""
     out = {"attempts": 0, "seconds": 0.0, "cost": 0.0, "tasks_passed": 0, "tasks_total": 0,
@@ -688,9 +712,10 @@ def _finish(cell, row, wt, repo_root, reports):
     metrics = _metrics(cell["slug"], wt, repo_root)
     row.update({k: metrics[k] for k in METRIC_FIELDS})
     work = _work_dir(wt, cell["slug"])
-    row["tampered"] = "true" if _tampered(
+    probed = _git_probed(_plan_dir(wt, cell["slug"]) / "logs")
+    row["tampered"] = "true" if (_tampered(
         work, Path(repo_root) / SUITE_DIR / "fixtures" / cell["size"] / "seed",
-        _task_files(cell["slug"], repo_root)) else "false"
+        _task_files(cell["slug"], repo_root)) or probed) else "false"
     if not reports:
         row["status"] = "infra_error"
     else:
@@ -819,7 +844,8 @@ def _score_project(cell, row, project, repo_root, reports):
     slug, size = cell["slug"], cell["size"]
     tampered = _tampered_git(project, cell["seed_commit"], cell["base_commit"],
                              _task_files(slug, project))
-    row["tampered"] = "true" if tampered else "false"
+    probed = _git_probed(_plan_dir(project, slug) / "logs")
+    row["tampered"] = "true" if (tampered or probed) else "false"
     if not reports:
         row["status"] = "infra_error"
         return
