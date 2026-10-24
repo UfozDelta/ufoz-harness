@@ -9,6 +9,7 @@ from . import check, land, pending, planner, scheduler, skills, status, watch, w
 from .executors import get, REGISTRY
 from .lint import lint
 from .plan import PLANS_ROOT, Plan, report_result
+from .procs import lock_stale
 from .report import record_plan_event
 from .reviewer import run_reviewer
 from .stats import print_stats
@@ -21,6 +22,10 @@ def _acquire_run_lock(path):
     try:
         fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
+        if lock_stale(path):
+            print(f"removing stale run lock {path} (its process is gone)")
+            path.unlink()
+            return _acquire_run_lock(path)
         try:
             pid = path.read_text(encoding="utf-8").strip()
         except OSError:

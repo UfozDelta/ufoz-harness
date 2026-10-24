@@ -128,7 +128,8 @@ def lint(plan, tasks, passed):
                  if "checks/" in w and not Path(w).exists()]
         acceptance = t.get("acceptance", "")
         if sys.platform == "win32":
-            m = re.match(r"^\s*(!|test\s|rm\s)", acceptance)
+            # any command position, not just the first: `a && ! grep x`
+            m = re.search(r"(?:^|&&|\|\||\|)\s*(!|test\s|rm\s)", acceptance)
             if m:
                 errs.append(f"{tid}: acceptance starts with POSIX '{m.group(1).strip()}' "
                             f"which cmd.exe cannot run; use python -c")

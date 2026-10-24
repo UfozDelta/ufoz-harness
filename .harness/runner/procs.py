@@ -124,6 +124,24 @@ def job_for(pid):
     return _JOBS.get(pid)
 
 
+def lock_stale(path):
+    """True when the lock file names a pid that is no longer running (a killed run left it).
+    An unreadable or non-numeric lock counts as live, so it is never deleted by mistake."""
+    try:
+        pid = int(path.read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return False
+    if os.name == "nt":
+        return not pid_alive(pid)
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return True
+    except OSError:
+        pass
+    return False
+
+
 def pid_alive(pid):
     """True only if pid is a live process; False on posix or any failure."""
     if os.name != "nt":

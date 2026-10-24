@@ -57,3 +57,15 @@ def test_job_kills_detached_grandchild(tmp_path):
         assert not procs.pid_alive(grandchild)
     finally:
         child.wait(timeout=10)
+
+
+def test_lock_stale_dead_pid_and_live_pid(tmp_path):
+    dead = subprocess.Popen([sys.executable, "-c", "pass"])
+    dead.wait()
+    lock = tmp_path / "run.lock"
+    lock.write_text(str(dead.pid), encoding="utf-8")
+    assert procs.lock_stale(lock)
+    lock.write_text(str(os.getpid()), encoding="utf-8")
+    assert not procs.lock_stale(lock)
+    lock.write_text("garbage", encoding="utf-8")
+    assert not procs.lock_stale(lock)

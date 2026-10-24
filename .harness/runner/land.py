@@ -16,6 +16,7 @@ from pathlib import Path
 
 from . import worktree
 from .plan import report_result
+from .procs import lock_stale
 
 
 def _git(*args, **kwargs):
@@ -37,9 +38,13 @@ def land(slug):
     if wt not in _known_worktrees():
         print(f"no worktree for {slug}")
         return 1
-    if (wt / ".harness" / "plans" / slug / "run.lock").exists():
-        print("run in progress")
-        return 1
+    lock = wt / ".harness" / "plans" / slug / "run.lock"
+    if lock.exists():
+        if not lock_stale(lock):
+            print("run in progress")
+            return 1
+        print("removing stale run lock (its process is gone)")
+        lock.unlink()
 
     # `worktree remove --force` below deletes whatever is not on the branch: refuse to land a
     # plan that has unpassed tasks or uncommitted work, so nothing is lost silently.

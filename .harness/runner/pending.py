@@ -9,6 +9,7 @@ import subprocess
 from pathlib import Path
 
 from .plan import report_result
+from .procs import lock_stale
 
 
 def _total(worktree, slug):
@@ -58,7 +59,8 @@ def pending(root=".worktrees"):
         return 0
     for worktree in dirs:
         slug = worktree.name
-        running = (worktree / ".harness" / "plans" / slug / "run.lock").exists()
+        lock = worktree / ".harness" / "plans" / slug / "run.lock"
+        running = lock.exists() and not lock_stale(lock)
         print(f"{slug}  {_passed(worktree, slug)}/{_total(worktree, slug)} tasks passed  "
               f"{_changed(worktree, slug)} changed files{'  (running)' if running else ''}")
     return 0
