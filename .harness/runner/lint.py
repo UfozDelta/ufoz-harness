@@ -20,6 +20,21 @@ MAX_TRACKED_UNDER_DIR = 50
 HARNESS_MODULES = ("runner", "envfile", "build_map", "selftest", "run_plan")
 
 
+RED_FIRST_TIMEOUT = 60
+
+
+def _porcelain_snapshot(cwd):
+    """git status --porcelain at cwd, or None if git fails."""
+    try:
+        r = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", cwd=cwd)
+    except OSError:
+        return None
+    if r.returncode != 0:
+        return None
+    return r.stdout
+
+
 def _shadows_harness(entry):
     """A new module outside .harness/ named like a harness module: code in its dir that
     puts .harness on sys.path and imports e.g. runner.executors gets itself instead."""
@@ -182,14 +197,28 @@ def lint(plan, tasks, passed):
             and (t["red_first"] if "red_first" in t
                  else uses_checks_script(plan, t.get("acceptance", "")))]
     if todo:
+        main = os.getcwd()
+        before = _porcelain_snapshot(main)
         with _worktree(plan) as wt:
             if wt is None:
                 for t in todo:
                     warns.append(f"{t.get('id')}: skipped red-first: no throwaway worktree available")
             else:
                 for t in todo:
-                    if run_acceptance(t["acceptance"], t.get("expect"))[0]:
+                    ok, out = run_acceptance(t["acceptance"], t.get("expect"),
+                                             timeout=RED_FIRST_TIMEOUT)
+                    if out == "acceptance command timed out":
+                        warns.append(f"{t['id']}: red-first timed out after"
+                                     f" {RED_FIRST_TIMEOUT}s (check may hang); skipped")
+                        continue
+                    if ok:
                         errs.append(f"{t['id']}: acceptance already passes on the untouched tree"
                                     " (check-invalid)")
+        after = _porcelain_snapshot(main)
+        if before is not None and after is not None and before != after:
+            changed = sorted({line[3:].strip() for line in set(after.splitlines())
+                              - set(before.splitlines()) if len(line) > 3}
+                              or [line.strip() for line in after.splitlines() if line.strip()])
+            warns.append(f"red-first changed the main tree: {', '.join(changed)}")
     print("\n".join([f"ERROR {e}" for e in errs] + [f"WARN {w}" for w in warns]) or "lint OK")
     return 1 if errs else 0
