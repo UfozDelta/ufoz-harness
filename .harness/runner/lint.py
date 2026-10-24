@@ -8,7 +8,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .acceptance import run_acceptance
+from .acceptance import find_bash, run_acceptance
 from .plan import in_scope, uses_checks_script
 
 # a directory entry lets the executor write anything under it: never the harness, git or deps,
@@ -127,7 +127,7 @@ def lint(plan, tasks, passed):
         errs += [f"{tid}: {w} not found" for w in t.get("acceptance", "").split()
                  if "checks/" in w and not Path(w).exists()]
         acceptance = t.get("acceptance", "")
-        if sys.platform == "win32":
+        if sys.platform == "win32" and not find_bash():
             # any command position, not just the first: `a && ! grep x`
             m = re.search(r"(?:^|&&|\|\||\|)\s*(!|test\s|rm\s)", acceptance)
             if m:
