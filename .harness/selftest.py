@@ -209,10 +209,11 @@ def main():
         print(f"unit tests: FAIL\n{out}")
         sys.exit(1)
     print("unit tests: OK")
-    for tool, needs in (("opencode", "opencode"), ("llama", "llama-server"), ("ollama", "ollama")):
+    if shutil.which("opencode") is None:
         # optional: only the matching --executor needs it
-        if shutil.which(needs) is None:
-            print(f"  note: {needs} not on PATH (--executor {tool} unavailable)")
+        print("  note: opencode not on PATH (--executor opencode unavailable)")
+    if shutil.which("llama-server") is None and shutil.which("ollama") is None:
+        print("  note: neither llama-server nor ollama on PATH (--executor local unavailable)")
     if args.bench and shutil.which("claude") is None:
         sys.exit("--bench needs the `claude` CLI on PATH")
 
