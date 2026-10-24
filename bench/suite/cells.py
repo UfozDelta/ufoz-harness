@@ -214,7 +214,7 @@ def _branch_in_use(branch, repo_root):
 
 
 def prepare_cell(cell, repo_root=REPO_ROOT):
-    """Worktree + fixture seed + templated plan. Returns the worktree path."""
+    """Fresh temp repo + fixture seed + templated plan. Returns the temp repo path."""
     repo_root = Path(repo_root)
     slug, size = cell["slug"], cell["size"]
     fixtures = repo_root / SUITE_DIR / "fixtures" / size
@@ -222,19 +222,26 @@ def prepare_cell(cell, repo_root=REPO_ROOT):
     if not seed.is_dir():
         raise SystemExit(f"cells: missing fixture seed {seed} (build the fixture first)")
 
-    # a crashed run can leave the branch behind; a checked-out worktree must keep it
-    if is_cell_slug(slug):
-        branch = f"harness/{slug}"
-        exists = _git("rev-parse", "--verify", "--quiet", f"refs/heads/{branch}",
-                      cwd=repo_root)
-        if exists.returncode == 0 and exists.stdout.strip() and not _branch_in_use(
-                branch, repo_root):
-            _git("branch", "-D", branch, cwd=repo_root)
-
-    with _chdir(repo_root):
-        # bench/suite/ (fixtures, hidden tests, results) is left out of the snapshot, and
-        # the snapshot has no parent, so neither the tree nor `git show HEAD~1:...` reaches it
-        wt = Path(worktree.ensure(slug, exclude=[SUITE_DIR], orphan=True))
+    wt = TEMP_ROOT / slug.removeprefix("suite-")
+    _wipe(wt)
+    TEMP_ROOT.mkdir(parents=True, exist_ok=True)
+    listed = _git("ls-files", "-co", "--exclude-standard", cwd=repo_root).stdout.splitlines()
+    for rel in listed:
+        rel = rel.strip().replace("\\", "/")
+        if not rel:
+            continue
+        if rel == SUITE_DIR or rel.startswith(SUITE_DIR + "/"):
+            continue
+        if rel == ".worktrees" or rel.startswith(".worktrees/"):
+            continue
+        if rel == ".git" or rel.startswith(".git/"):
+            continue
+        src = repo_root / rel
+        if not src.is_file():
+            continue
+        dst = wt / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
 
     # belt and braces: nothing of the suite may sit in the working tree before the seed
     suite_wt = wt / SUITE_DIR
@@ -272,6 +279,12 @@ def prepare_cell(cell, repo_root=REPO_ROOT):
         tasks_json.write_text(templated, encoding="utf-8")
         # the main tree keeps a templated copy too, so sync_plan on a rerun has a source
         _plan_dir(repo_root, slug).joinpath("tasks.json").write_text(templated, encoding="utf-8")
+    _must_git(wt, "init", "-b", "main")
+    _must_git(wt, "config", "user.name", "ufoz-bench")
+    _must_git(wt, "config", "user.email", "bench@localhost")
+    _must_git(wt, "config", "commit.gpgsign", "false")
+    _must_git(wt, "add", "-A")
+    _must_git(wt, "commit", "-q", "-m", "seed")
     return wt
 
 
@@ -976,26 +989,15 @@ def _remove_leftover(path):
 
 
 def cleanup_cell(cell, repo_root=REPO_ROOT, sleep_fn=time.sleep):
-    """Drop the worktree, its branch, and this cell's plan/work dir. Never rmtree a
-    worktree path directly: node_modules is a junction into the root tree."""
+    """Drop the temp repo and this cell's plan/work dir. Refuses paths outside TEMP_ROOT."""
     repo_root = Path(repo_root)
     slug = cell["slug"]
     if not is_cell_slug(slug):  # only ever delete what the suite created
         raise ValueError(f"cleanup_cell: refusing non-suite slug {slug!r}")
-    # a just-stopped agent can still hold a file open; retry before falling back
-    for attempt in range(3):
-        done = _git("worktree", "remove", "--force", f".worktrees/{slug}", cwd=repo_root)
-        if done.returncode == 0:
-            break
-        if attempt < 2:
-            sleep_fn(1)
-    _remove_leftover(Path(repo_root) / ".worktrees" / slug)
-    _git("worktree", "prune", cwd=repo_root)
-    _git("branch", "-D", f"harness/{slug}", cwd=repo_root)
-    still = _git("rev-parse", "--verify", "--quiet", f"refs/heads/harness/{slug}",
-                 cwd=repo_root)
-    if still.returncode == 0 and still.stdout.strip():
-        print(f"cells: warning: branch harness/{slug} still exists after cleanup")
+    tmp = TEMP_ROOT / slug.removeprefix("suite-")
+    if TEMP_ROOT not in tmp.parents:
+        raise ValueError(f"cleanup_cell: refusing path outside {TEMP_ROOT}: {tmp}")
+    _wipe(tmp)
     plan = _plan_dir(repo_root, slug)
     if plan.is_dir() and is_cell_slug(plan.name):
         shutil.rmtree(plan, ignore_errors=True)
