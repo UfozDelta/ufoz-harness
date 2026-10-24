@@ -1,0 +1,7 @@
+{"slug": "accept-bash", "tasks": [
+ {"id": "T1", "deps": [], "files": [".harness/runner/acceptance.py"], "acceptance": "python -c \"import sys; sys.path.insert(0,'.harness'); from runner.acceptance import find_bash, run_acceptance; b=find_bash(); assert b is None or b.lower().endswith('bash.exe') or b.endswith('bash'); assert run_acceptance('python -c \\\"print(1)\\\"', '1')[0]\""},
+ {"id": "T2", "deps": ["T1"], "files": [".harness/runner/lint.py"], "acceptance": "python -c \"import sys; sys.path.insert(0,'.harness'); import runner.lint as l; assert l.find_bash\""},
+ {"id": "T3", "deps": ["T1", "T2"], "files": ["tests/test_acceptance.py", "tests/test_lint.py"], "acceptance": "python -m pytest tests/test_acceptance.py tests/test_lint.py -q -k \"bash or posix or timeout or codepage\""},
+ {"id": "T4", "deps": [], "files": ["log.md"], "acceptance": "python -c \"t=open('log.md',encoding='utf-8').read(); assert '## 2026-10-24 accept-bash' in t\""},
+ {"id": "T5", "deps": ["T3", "T4"], "files": [".harness/plans/accept-bash/SUMMARY.md"], "acceptance": "python -c \"from pathlib import Path; p=Path('.harness/plans/accept-bash/SUMMARY.md'); assert p.exists() and len(p.read_text(encoding='utf-8')) <= 600\""}
+]}
