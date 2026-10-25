@@ -1,0 +1,18 @@
+{
+  "slug": "lint-worktree",
+  "task": "T1",
+  "result": "pass",
+  "attempts": 1,
+  "repairs": 0,
+  "exec_s": 13.6,
+  "accept_s": 0.2,
+  "retry_s": 0.0,
+  "tokens": {
+    "input": 8681,
+    "output": 1746,
+    "reasoning": 658,
+    "cache_read": 33574,
+    "cache_write": 0,
+    "cost": 0.02330785
+  }
+}
