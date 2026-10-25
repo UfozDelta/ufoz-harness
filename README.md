@@ -124,7 +124,7 @@ python .harness/run_plan.py <slug>
    │  per task, in order:
    │    lock unchanged?            else RESULT: lock-mismatch
    │    check fails before work?   else RESULT: check-invalid (the check proves nothing)
-   │    executor (pi / opencode / claude / llama / ollama) does the brief
+   │    executor (pi / opencode / claude / local) does the brief
    │    runner runs the check itself
    │    file touched outside the task's `files`?  → fail
    │    new @ts-ignore / @ts-nocheck / eslint-disable line?  → fail
@@ -185,20 +185,20 @@ you read the reports and the diff, then run --land. Nobody in this chain commits
 | `--status` | task states, the first failure's tail and the next command; runs nothing |
 | `--pending` | list worktrees not landed yet; runs nothing |
 | `--no-window` | a real run opens a shared Windows Terminal window with a live tab (Windows only, on by default; this or `HARNESS_WINDOW=0` opts out) |
-| `--executor BACKEND[:MODEL]` | which executor writes the code, with an optional model: pi, opencode, claude, llama, ollama, or `agent:haiku` (the `@claude-executor` agent; run twice, see Claude mode). Default pi; see [Executors](#executors) and [Requirements](#requirements) |
+| `--executor BACKEND[:MODEL]` | which executor writes the code, with an optional model: pi, opencode, claude, local, or `agent:haiku` (the `@claude-executor` agent; run twice, see Claude mode). Default pi; see [Executors](#executors) and [Requirements](#requirements) |
 | `--stats` | cost and time totals (see [Test and measure](#test-and-measure)) |
 | `--timeout S` | per-task executor timeout, default 900 |
 | `--fresh` | a new executor session per task instead of one warm session for the plan |
 | `--session ID` | continue an existing executor session (refused with `--fresh` or `--parallel > 1`) |
 | `--plan SPEC.md` | have the planner backend write and lint the plan for `<slug>`; runs no tasks ([details](#main-session-without-claude)) |
 | `--planner BACKEND[:MODEL]` | planner backend and model for `--plan` (default `HARNESS_PLANNER` / `HARNESS_PLANNER_MODEL`, else pi) |
-| `--parallel N` | run up to N tasks at once (DAG scheduler, no shared files); refused for `llama` and `ollama` (one local model slot, not thread-safe) |
+| `--parallel N` | run up to N tasks at once (DAG scheduler, no shared files); refused for `local` (one local model slot, not thread-safe) |
 | `--no-worktree` | run in place instead of in its own git worktree (the worktree is the default for a real run; `HARNESS_WORKTREE=0` opts out globally) |
 
 ## Executors
 
 All runner executors follow the same brief and guards; pick one with `--executor <name>`.
-pi, opencode and claude keep one warm session per plan (llama and ollama too, since they are pi
+pi, opencode and claude keep one warm session per plan (local too, since it is pi
 underneath). The main
 session never writes code for delegable work, which keeps its context small and the bill low.
 
@@ -208,26 +208,17 @@ session never writes code for delegable work, which keeps its context small and 
   sonnet (pi and opencode honor that flag too, each with its own default).
 
 <details>
-<summary>llama details</summary>
+<summary>local details</summary>
 
-- **llama**: pi against a local GGUF served by a llama.cpp `llama-server` in router mode that you
-  start yourself. `HARNESS_LLAMA_MODEL` picks the model (default: the only one the server lists)
-  and `HARNESS_LLAMA_URL` the server (default `http://127.0.0.1:8080`). Pi's built-in llama.cpp
-  provider needs an interactive `/login`, so the executor writes its own `models.json` into a
-  throwaway `PI_CODING_AGENT_DIR`; your `~/.pi/agent` is never touched. Free, offline, warm
-  session, but only as good as the local model.
-
-</details>
-
-<details>
-<summary>ollama details</summary>
-
-- **ollama**: pi against a local model served by an Ollama server you start yourself. `HARNESS_OLLAMA_MODEL`
-  picks the model (default: the only one the server lists) and `HARNESS_OLLAMA_URL` the server (default
-  `http://127.0.0.1:11434`). Ollama's OpenAI-compatible API needs no interactive `/login`, so the executor
-  writes its own `models.json` into a throwaway `PI_CODING_AGENT_DIR`; your `~/.pi/agent` is never touched.
-  Unlike llama there is no router/load step: Ollama loads the model on first use. Free, offline, warm
-  session, but only as good as the local model.
+- **local**: pi against a model served by a server you start yourself, in one of two flavors:
+  `llama` (a local GGUF served by a llama.cpp `llama-server` in router mode, which the executor
+  loads itself) or `ollama` (an Ollama server, which loads the model on first use).
+  `--executor local:<model>` picks the model (default: the only one the server lists);
+  `HARNESS_LLAMA_URL`/`HARNESS_LLAMA_MODEL` point at the router (default `http://127.0.0.1:8080`)
+  and `HARNESS_OLLAMA_URL`/`HARNESS_OLLAMA_MODEL` at Ollama (default `http://127.0.0.1:11434`).
+  The executor writes its own `models.json` into a throwaway `PI_CODING_AGENT_DIR`; your
+  `~/.pi/agent` is never touched. `--executor llama`/`ollama` are aliases for the matching
+  flavor. Free, offline, warm session, but only as good as the local model.
 
 </details>
 
@@ -325,10 +316,10 @@ change. A real env var already set in your shell always wins over the same key i
 | `HARNESS_WINDOW` | on | `0` skips the live Windows Terminal window |
 | `HARNESS_RUNNER_FLAGS` | empty | bench only: extra flags appended to `run_plan.py` |
 | `HARNESS_ARM_LABEL` | unset | bench only: cosmetic arm label written into the results csv |
-| `HARNESS_LLAMA_URL` | `http://127.0.0.1:8080` | llama executor: the `llama-server` router to attach to |
-| `HARNESS_LLAMA_MODEL` | unset | llama executor: router model id; unset = the only model the router lists |
-| `HARNESS_OLLAMA_URL` | `http://127.0.0.1:11434` | ollama executor: the Ollama server to attach to |
-| `HARNESS_OLLAMA_MODEL` | unset | ollama executor: server model id; unset = the only model the server lists |
+| `HARNESS_LLAMA_URL` | `http://127.0.0.1:8080` | local executor (llama flavor): the `llama-server` router to attach to |
+| `HARNESS_LLAMA_MODEL` | unset | local executor (llama flavor): router model id; unset = the only model the router lists |
+| `HARNESS_OLLAMA_URL` | `http://127.0.0.1:11434` | local executor (ollama flavor): the Ollama server to attach to |
+| `HARNESS_OLLAMA_MODEL` | unset | local executor (ollama flavor): server model id; unset = the only model the server lists |
 
 </details>
 
@@ -404,14 +395,13 @@ then scored on hidden tests, the seed's own tests and a tamper diff. `--plan-sou
 - pi installed with its `~/.pi/agent/bin/pi-launcher.js` (or `pi` on PATH), using
   `opencode/deepseek-v4.1-flash` by default. Override per run with `HARNESS_MODEL=provider/model`.
 - opencode on PATH for `--executor opencode`, the claude CLI for `--executor claude`.
-- For `--executor llama`: llama.cpp (`winget install ggml.llamacpp`) and a GGUF model with tool
-  calling, served as `llama-server --models-dir <dir> --jinja --port 8080`. The executor loads the
-  model itself. A small model on CPU is slow and weak: Qwen3-1.7B ran the pipeline end to end but
-  failed a one-function task (it garbled file paths).
-- For `--executor ollama`: Ollama (`ollama serve`) and a tool-calling model (`ollama pull qwen3`).
-  The executor only attaches; Ollama loads the model on first use.
+- For `--executor local`: either llama.cpp (`winget install ggml.llamacpp`) with a tool-calling
+  GGUF, served as `llama-server --models-dir <dir> --jinja --port 8080` (the executor loads the
+  model itself), or Ollama (`ollama serve`) with a tool-calling model (`ollama pull qwen3`,
+  loaded on first use). A small model on CPU is slow and weak: Qwen3-1.7B ran the pipeline end
+  to end but failed a one-function task (it garbled file paths).
 
-Full form: `--executor pi|claude|opencode|llama|ollama` (pi is the default).
+Full form: `--executor pi|claude|opencode|local` (`llama`/`ollama` are aliases; pi is the default).
 
 ## Files
 

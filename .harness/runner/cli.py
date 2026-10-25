@@ -74,11 +74,11 @@ def build_parser():
     ap.add_argument("--parallel", type=int, default=1,
                      help="Run up to N tasks at once (deps passed, no shared files).")
     ap.add_argument("--executor", default="pi", metavar="BACKEND[:MODEL]",
-                    help="Who writes the code, optionally with a model (claude:sonnet). Backends: pi, "
-                         "claude (`claude -p`), opencode (its HTTP server), llama (pi "
-                         "driving a local llama.cpp router: HARNESS_LLAMA_URL/HARNESS_LLAMA_MODEL), "
-                         "ollama (pi driving a local Ollama server: "
-                         "HARNESS_OLLAMA_URL/HARNESS_OLLAMA_MODEL), "
+                    help="Who writes the code, optionally with a model (local:qwen3). Backends: pi, "
+                         "claude (`claude -p`), opencode (its HTTP server), local (pi "
+                         "driving a local llama.cpp router or Ollama server: "
+                         "HARNESS_LLAMA_URL/HARNESS_LLAMA_MODEL, HARNESS_OLLAMA_URL/HARNESS_OLLAMA_MODEL; "
+                         "llama/ollama are aliases), "
                          "agent (agent:haiku: the main session spawns @claude-executor; run this "
                          "command once to prepare the worktree, again to grade it).")
     ap.add_argument("--plan", metavar="SPEC.md",
