@@ -1,0 +1,18 @@
+{
+  "slug": "local-executor",
+  "task": "T5",
+  "result": "pass",
+  "attempts": 1,
+  "repairs": 0,
+  "exec_s": 15.0,
+  "accept_s": 0.1,
+  "retry_s": 0.0,
+  "tokens": {
+    "input": 9049,
+    "output": 3108,
+    "reasoning": 1109,
+    "cache_read": 290598,
+    "cache_write": 0,
+    "cost": 0.06810995
+  }
+}
