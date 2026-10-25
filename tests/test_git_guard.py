@@ -24,6 +24,15 @@ def test_blocks_land():
     assert git_guard.blocked("cd x; python .harness/run_plan.py slug --land --yes", DENY)
 
 
+def test_blocks_land_subcommand():
+    assert git_guard.blocked("python .harness/run_plan.py land slug", DENY)
+    assert git_guard.blocked("python .harness/run_plan.py slug --land", DENY)
+    for cmd in ["python .harness/run_plan.py status slug",
+                "python .harness/run_plan.py lint slug",
+                "python .harness/run_plan.py slug"]:
+        assert git_guard.blocked(cmd, DENY) is None, cmd
+
+
 def test_allows_read_only_and_other_commands():
     for cmd in ["git status", "git diff HEAD", "git log --oneline", "git -C . status",
                 "python .harness/run_plan.py slug --lint", "pytest -q", "echo git commit"]:

@@ -35,8 +35,10 @@ function checkTokens(tokens: string[], rules: DenyRules, depth: number): string 
 	const head = tokens[i];
 	const base = head.replace(/\\/g, "/").split("/").pop()!.toLowerCase();
 
-	// the runner's --land is the main session's command, never an executor's
-	if (tokens.some((t) => t.replace(/\\/g, "/").split("/").pop() === "run_plan.py") && tokens.includes("--land")) {
+	// the runner's --land is the main session's command, never an executor's;
+	// `land` right after run_plan.py is the same subcommand form
+	const rpIdx = tokens.findIndex((t) => t.replace(/\\/g, "/").split("/").pop() === "run_plan.py");
+	if (rpIdx !== -1 && (tokens.includes("--land") || tokens.slice(rpIdx + 1).includes("land"))) {
 		return "run_plan.py --land";
 	}
 

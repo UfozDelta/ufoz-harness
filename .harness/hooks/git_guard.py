@@ -20,7 +20,7 @@ WRAPPERS = {"sudo", "env", "command", "exec", "nohup", "time", "xargs"}
 SHELLS = {"sh", "bash", "zsh", "dash", "sh.exe", "bash.exe"}
 # `git`, then global options that take a separate value, then the subcommand
 GIT_OPTS_WITH_VALUE = {"-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path"}
-LAND = re.compile(r"run_plan\.py\b.*--land\b")
+LAND = re.compile(r"run_plan\.py\b.*(?:--land\b|\bland\b)")
 
 
 def deny_list():
