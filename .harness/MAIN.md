@@ -65,7 +65,7 @@ paths and refuses to run.
    `tasks.json` and lints them; the planner backend comes from `HARNESS_PLANNER` (default `pi`) and the
    model from `HARNESS_PLANNER_MODEL` (default `opencode/space-bunny-free`). Show the user the plan
    summary and the plan's `Unverified:` list, and ASK IN CHAT before executing anything.
-3. **Approve.** Run `python .harness/run_plan.py <slug> --lint`; fix errors. Do not execute before the
+3. **Approve.** Run `python .harness/run_plan.py lint <slug>`; fix errors. Do not execute before the
    user says go.
 4. **Execute.** Run in the background: `python .harness/run_plan.py <slug>` (add `--only T2` for one
    task). A real run defaults to its own git worktree (`.worktrees/<slug>`, so plans can run in
@@ -73,16 +73,16 @@ paths and refuses to run.
    `HARNESS_WINDOW=0`) opt out. It keeps ONE warm executor session for the whole plan (`--fresh` = new session per task), runs
    the acceptance command itself, writes `items/T<n>.report.md`, and stops at the first failure. Guards:
    touching a file outside `files` fails; tasks.json (+ `checks/` if any) are hash-locked (after YOU edit them, relock with
-   `python .harness/run_plan.py <slug> --relock-only`, which runs nothing); a plain acceptance failure is retried once with `items/T<n>.feedback.md`, then
+   `python .harness/run_plan.py relock-only <slug>`, which runs nothing); a plain acceptance failure is retried once with `items/T<n>.feedback.md`, then
    gets one repair pass. The full trace is in `.worktrees/<slug>/.harness/plans/<slug>/logs/T<n>.pi.log`;
    do not read logs unless a task failed, and then only the tail.
 5. **Verify.** Read `SUMMARY.md` and the reports (short) in `.worktrees/<slug>/.harness/plans/<slug>/`, and review with
    `git -C .worktrees/<slug> diff` if in a repo. Never trust a claim of
    success without them. Health check: `python .harness/selftest.py` ($0). Cost comparison, only when
-   asked: `--bench`. Totals: `run_plan.py --stats`.
+   asked: `--bench`. Totals: `run_plan.py stats` (`run_plan.py status <slug>` for one plan). Old `--flag` forms (`--land`, `--lint`, ...) still work.
 6. **Decide.** Accept, fix the plan section and re-run (`run_plan.py` skips passed tasks), or discard.
-   `--land` is the user's command; never run it yourself: point the user at
-   `python .harness/run_plan.py <slug> --land` to land the worktree into the main tree. After the
+   `land` is the user's command; never run it yourself: point the user at
+   `python .harness/run_plan.py land <slug>` to land the worktree into the main tree. After the
    user's go, keep going without asking: run the whole plan, rebrief and rerun failures yourself. Stop and
    ask only on a second failure of the same task, anything destructive, or a design question.
 7. **Report.** End with exactly three lines: `Blocked on me:` / `Changed:` / `Found:` (write `none` if
@@ -95,7 +95,7 @@ paths and refuses to run.
 - Executor exit 124 (timeout) or empty log: check stdin is closed and the model is reachable before retrying.
 - Any harness/tool/process quirk that SHOULD be fixed: append it to `log.md` as `what → fix (or Open)`
   under a `## <YYYY-MM-DD> <slug or topic>` heading. At Verify, copy each `items/T<n>.quirks.md` line there too.
-- Unlanded worktrees: `python .harness/run_plan.py --pending`
+- Unlanded worktrees: `python .harness/run_plan.py pending`
 
 ## Output style
 

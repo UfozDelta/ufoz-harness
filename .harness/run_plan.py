@@ -5,9 +5,11 @@ Usage: python .harness/run_plan.py <slug> [--only T2] [--timeout 900] [--review 
                                              [--fresh] [--session ID] [--parallel N]
                                              [--no-worktree] [--no-window]
        python .harness/run_plan.py <slug> --executor agent:haiku   (prepare; again to grade)
-       python .harness/run_plan.py <slug> --status | --relock-only | --land
+       python .harness/run_plan.py land | status | lint | relock-only <slug>
        python .harness/run_plan.py <slug> --plan SPEC.md [--planner BACKEND[:MODEL]]
-       python .harness/run_plan.py --stats | --pending
+       python .harness/run_plan.py pending | stats
+
+Old --flag forms (--land, --status, --lint, --relock-only, --stats, --pending) still work.
 
 Reads .harness/plans/<slug>/tasks.json, runs tasks in list order, writes
 .harness/plans/<slug>/logs/<id>.<executor>.log and .harness/plans/<slug>/items/<id>.report.md,
