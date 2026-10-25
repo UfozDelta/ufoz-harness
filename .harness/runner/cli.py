@@ -17,6 +17,17 @@ from .task_runner import State, TaskRunner
 
 _ACTIVE_RUN_LOCK = None
 
+SUBCOMMANDS = frozenset({"land", "status", "lint", "relock-only", "pending", "stats"})
+
+
+def normalize_argv(argv):
+    if argv is None:
+        return None
+    argv = list(argv)
+    if argv and argv[0] in SUBCOMMANDS:
+        return argv[1:] + [f"--{argv[0]}"]
+    return argv
+
 
 def _acquire_run_lock(path):
     try:
@@ -37,7 +48,9 @@ def _acquire_run_lock(path):
 
 
 def build_parser():
-    ap = argparse.ArgumentParser(allow_abbrev=False)  # old `--relock` must not mean `--relock-only`
+    ap = argparse.ArgumentParser(allow_abbrev=False,  # old `--relock` must not mean `--relock-only`
+                                 epilog="subcommands: land <slug>, status <slug>, lint <slug>, "
+                                        "relock-only <slug>, pending, stats (old --flag forms still work)")
     ap.add_argument("slug", nargs="?")
     ap.add_argument("--only")
     ap.add_argument("--timeout", type=int, default=900)
@@ -129,6 +142,10 @@ def relock_only(slug):
 def main(argv=None):
     global _ACTIVE_RUN_LOCK
     ap = build_parser()
+    if argv is None:
+        argv = normalize_argv(sys.argv[1:])
+    else:
+        argv = normalize_argv(argv)
     args = ap.parse_args(argv)
     args.executor, args.executor_model = parse_backend(args.executor, (*REGISTRY, "agent"))
     args.planner, args.planner_model = parse_backend(
