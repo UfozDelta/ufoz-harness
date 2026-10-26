@@ -1,6 +1,6 @@
 """Summarize runs/arms.csv: per arm x task means, eligibility (100% hidden on every rep), ranking by $ x minutes.
 
-Usage: python .harness/bench/summarize_arms.py [--exclude task,arm,rep ...]
+Usage: python bench/lab/summarize_arms.py [--exclude task,arm,rep ...]
 Prints Markdown tables for RESULTS.md.
 """
 import csv

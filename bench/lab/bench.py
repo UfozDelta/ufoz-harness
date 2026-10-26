@@ -1,9 +1,9 @@
 """Benchmark runner: one (task, arm) at a time.
 
-Usage: python .harness/bench/bench.py run <task> <arm> [--rep N]
-       python .harness/bench/bench.py score <task> <arm> [--rep N]
-       python .harness/bench/bench.py plan <task> full|slim [--rep N]
-       python .harness/bench/bench.py arm <task> A|P|C|S1|S2|S3 [--rep N]   (fast-muse experiment)
+Usage: python bench/lab/bench.py run <task> <arm> [--rep N]
+       python bench/lab/bench.py score <task> <arm> [--rep N]
+       python bench/lab/bench.py plan <task> full|slim [--rep N]
+       python bench/lab/bench.py arm <task> A|P|C|S1|S2|S3 [--rep N]   (fast-muse experiment)
 
 Copies the on-disk tracked and untracked files into a plain, git-free directory
 (pi needs a self-contained project rather than folding this copy into the main
@@ -11,7 +11,7 @@ checkout).
 Applies the arm's overlay files, copies the task's frozen plan in, runs
 that arm's Claude session headless (`claude -p --output-format json`),
 then scores the result against the task's hidden tests. Appends one row
-to .harness/bench/runs/results.csv. Never commits, never touches the
+to bench/lab/runs/results.csv. Never commits, never touches the
 main checkout.
 """
 import argparse
@@ -25,7 +25,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BENCH = ROOT / ".harness" / "bench"
+BENCH = ROOT / "bench" / "lab"
 
 sys.path.insert(0, str(ROOT / ".harness"))
 import envfile  # noqa: E402
@@ -214,7 +214,7 @@ def make_worktree(task, arm, rep, copy_plan=True, overlay_name=None):
                            cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8", "replace").split("\0")
     for rel in files:
         # never ship hidden tests / other runs into a builder's copy; skills are copied below (symlinks resolved)
-        if not rel or rel.startswith((".harness/bench/", "packages/", ".claude/skills/", ".agents/", "bench/speed/")):
+        if not rel or rel.startswith(("bench/lab/", "packages/", ".claude/skills/", ".agents/", "bench/speed/")):
             continue
         src, dst = ROOT / rel, wt / rel
         if not src.is_file():  # tracked but deleted on disk
@@ -438,7 +438,7 @@ def run_planner_arm(task, variant, rep):
 
 
 # ---------------------------------------------------------------- fast-muse experiment (arm action)
-# Six arms on the same spec per task. Rows -> runs/arms.csv. See .harness/bench/RESULTS.md.
+# Six arms on the same spec per task. Rows -> runs/arms.csv. See bench/lab/RESULTS.md.
 ARMS = {"A", "P", "C", "S1", "S2", "S3", "S4", "L", "H"}  # L = lean plan, free executor; H = lean plan, Haiku executor  # S4 = optional combined arm: S3 planning + S1 warm, one session
 PLAN_KIND = {"A": "slim", "C": "slim", "S1": "slim", "S2": "lanes", "L": "lean", "H": "lean"}
 RUNNER_FLAGS = {"C": ["--fresh"], "S1": [], "S2": ["--parallel", "3"], "S3": ["--fresh"], "S4": [],

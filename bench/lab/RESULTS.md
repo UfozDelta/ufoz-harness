@@ -61,7 +61,7 @@ runner (`--executor claude --executor-model haiku`). Muse and all rows without `
 
 ## Results
 
-All rows: `.harness/bench/data/arms.csv`. Totals include Opus planning (charged to every arm that used the plan),
+All rows: `bench/lab/data/arms.csv`. Totals include Opus planning (charged to every arm that used the plan),
 the executor's own cost (Bunny/Muse $0, Haiku/Sonnet billed) and the Sonnet review pass.
 
 | task | arm | reps | plan $ | build $ | review $ | total $ | plan min | build min | wall min | hidden | retries |
