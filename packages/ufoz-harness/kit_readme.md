@@ -84,7 +84,7 @@ python .harness/run_plan.py land <slug>  (merges the worktree branch with --ff-o
 | `--only T2` | run one task |
 | `--review` | cheap Sonnet review pass after a fresh full run → `REVIEW.md` |
 | `relock-only <slug>` (alias `--relock-only`) | re-record the check hashes after you edited a check; runs nothing |
-| `--executor pi\|opencode\|claude\|llama\|ollama` | which executor writes the code (default pi) |
+| `--executor pi\|opencode\|claude\|llama\|ollama` | which executor writes the code (default agent:haiku) |
 | `stats` (alias `--stats`) | cost and time totals (see below) |
 | `--timeout S` | per-task executor timeout, default 900 |
 

@@ -41,7 +41,7 @@ Subcommands are the forms used below; the old `--flag` forms (`--lint`, `--land`
 
 | Executor | Transport | Model (default → override) | Warm session | `--parallel > 1` | Cost | Needs |
 |---|---|---|---|---|---|---|
-| `pi` (default) | `pi-launcher.js -p` per task, `--session-id` | `opencode/deepseek-v4.1-flash` → `HARNESS_MODEL` / `--executor pi:<model>` | yes | allowed | cheap | pi |
+| `pi` | `pi-launcher.js -p` per task, `--session-id` | `opencode/deepseek-v4.1-flash` → `HARNESS_MODEL` / `--executor pi:<model>` | yes | allowed | cheap | pi |
 | `opencode` | one `opencode serve`, HTTP+SSE | same as pi | yes | allowed | cheap | opencode on PATH |
 | `claude` | `claude -p` per task, `--resume` | sonnet → `--executor claude:<model>` | yes | allowed | billed | claude CLI |
 

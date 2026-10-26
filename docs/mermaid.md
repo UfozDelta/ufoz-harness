@@ -4,7 +4,7 @@
 flowchart TD
     A[You + main session<br/>agree scope and success criteria] --> B["Planner: @planner subagent (Claude, opencode)<br/>or pi with .pi/planner.md<br/>writes plan.md + tasks.json<br/>--lint rejects node TS loads and missing tsc"]
     B --> C[Main session shows plan summary<br/>+ Unverified list]
-    C -->|you say go| D["run_plan.py in .worktrees/slug<br/>one warm executor session<br/>pi (default) / opencode / claude / llama / ollama"]
+    C -->|you say go| D["run_plan.py in .worktrees/slug<br/>one warm executor session<br/>agent:haiku (default) / pi / opencode / claude / llama / ollama"]
 
     subgraph Task["Per task, in order"]
         D --> E[Executor does the task]

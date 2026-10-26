@@ -71,8 +71,7 @@ scope and acceptance checks afterwards.
 
 Other executors are optional: opencode on PATH for `--executor opencode`, the claude CLI for
 `--executor claude`, and a local
-`llama-server` for `--executor llama`, or an Ollama server for `--executor ollama`. The default pi
-executor needs none of them.
+`llama-server` for `--executor llama`, or an Ollama server for `--executor ollama`. The piexecutor needs none of them.
 
 ## Configuration
 
