@@ -38,7 +38,7 @@ python .harness/run_plan.py <slug>  (requires clean tree: no uncommitted edits o
    │  --review: one Sonnet pass over touched files → REVIEW.md
    ▼
 you read the reports and the diff. Nobody in this chain commits.
-python .harness/run_plan.py <slug> --land  (merges the worktree branch with --ff-only)
+python .harness/run_plan.py land <slug>  (merges the worktree branch with --ff-only)
 ```
 
 ## Using it
@@ -57,7 +57,7 @@ python .harness/run_plan.py <slug> --land  (merges the worktree branch with --ff
    - A `checks/check_t<n>.py` script only where no test runner fits (packaging, CLI
      end-to-end); see `.harness/CHECK_PATTERNS.md`. Old plans with `items/T<n>.md`
      briefs still run.
-3. **Approve.** `python .harness/run_plan.py <slug> --lint` must print `lint OK`. Check
+3. **Approve.** `python .harness/run_plan.py lint <slug>` must print `lint OK`. Check
    the plan's `Unverified:` list, then say go.
 4. **Execute.** `python .harness/run_plan.py <slug>` (run it in the background from
    Claude Code; it can take minutes). After your go, Claude keeps going on its own and
@@ -80,12 +80,12 @@ python .harness/run_plan.py <slug> --land  (merges the worktree branch with --ff
 
 | Flag | Does |
 |---|---|
-| `--lint` | validate the plan, prove every acceptance fails, check the runner can write reports; runs nothing else |
+| `lint <slug>` (alias `--lint`) | validate the plan, prove every acceptance fails, check the runner can write reports; runs nothing else |
 | `--only T2` | run one task |
 | `--review` | cheap Sonnet review pass after a fresh full run → `REVIEW.md` |
-| `--relock-only` | re-record the check hashes after you edited a check; runs nothing |
+| `relock-only <slug>` (alias `--relock-only`) | re-record the check hashes after you edited a check; runs nothing |
 | `--executor pi\|opencode\|claude\|llama\|ollama` | which executor writes the code (default pi) |
-| `--stats` | cost and time totals (see below) |
+| `stats` (alias `--stats`) | cost and time totals (see below) |
 | `--timeout S` | per-task executor timeout, default 900 |
 
 ## Test and measure
@@ -103,7 +103,7 @@ python .harness/run_plan.py <slug> --land  (merges the worktree branch with --ff
   passed 15/15 and 37/37 hidden tests; build ~2.5 min on a 6-endpoint API and ~10 min on a
   Next.js CRM, $0 executor. Honest caveat: a single Sonnet session was faster and about as
   cheap on every task measured; this harness is for keeping Claude out of execution.
-- `python .harness/run_plan.py --stats`: per plan, executor time/tokens/cost from
+- `python .harness/run_plan.py stats`: per plan, executor time/tokens/cost from
   `.harness/metrics.jsonl`, `--review` cost (exact), and planner/reviewer usage read
   from Claude Code's own logs (estimated dollars). The main session's own
   tokens are not included.

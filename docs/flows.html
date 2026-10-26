@@ -147,12 +147,12 @@
         <tr><th>Command</th><th>Runs executor?</th><th>Writes</th><th>Exit</th></tr>
         <tr><td class="key">run_plan.py &lt;slug&gt;</td><td>yes, every task not already pass</td><td>reports, logs, metrics, lock</td><td>0 all pass, 1 any fail</td></tr>
         <tr><td class="key">run_plan.py &lt;slug&gt; --only T2</td><td>yes, T2 only</td><td>same, for T2</td><td>same</td></tr>
-        <tr><td class="key">run_plan.py &lt;slug&gt; --lint</td><td>no</td><td>nothing</td><td>lint result</td></tr>
-        <tr><td class="key">run_plan.py &lt;slug&gt; --relock-only</td><td>no</td><td>re-records plan.lock.json</td><td>0</td></tr>
+        <tr><td class="key">run_plan.py lint &lt;slug&gt;</td><td>no</td><td>nothing</td><td>lint result</td></tr>
+        <tr><td class="key">run_plan.py relock-only &lt;slug&gt;</td><td>no</td><td>re-records plan.lock.json</td><td>0</td></tr>
         <tr><td class="key">run_plan.py &lt;slug&gt; --review</td><td>yes, then a sonnet review</td><td>+ REVIEW.md</td><td>same as a run</td></tr>
         <tr><td class="key">run_plan.py &lt;slug&gt; --plan spec.md</td><td>no, planner only</td><td>plan files</td><td>0 lint ok, 1 not</td></tr>
-        <tr><td class="key">run_plan.py &lt;slug&gt; --land</td><td>no, you run it</td><td>applies the worktree to your tree</td><td>0 landed, 1 not (conflict keeps land.patch)</td></tr>
-        <tr><td class="key">run_plan.py --stats</td><td>no</td><td>nothing</td><td>0</td></tr>
+        <tr><td class="key">run_plan.py land &lt;slug&gt;</td><td>no, you run it</td><td>applies the worktree to your tree</td><td>0 landed, 1 not (conflict keeps land.patch)</td></tr>
+        <tr><td class="key">run_plan.py stats</td><td>no</td><td>nothing</td><td>0</td></tr>
         <tr><td class="key">selftest.py</td><td>yes, one pi smoke plan</td><td>temp copy</td><td>0 ok</td></tr>
         <tr><td class="key">selftest.py --bench</td><td>yes, pi and claude arms</td><td>.harness/bench.csv</td><td>0 ok</td></tr>
         <tr><td class="key">build_map.py [--check]</td><td>no</td><td>repo map</td><td>0 fresh</td></tr>

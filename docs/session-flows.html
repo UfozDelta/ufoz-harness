@@ -93,7 +93,7 @@
         <text x="481" y="274">edits files</text>
         <text x="610" y="368">runs acceptance check, then retry or repair</text>
         <text x="353" y="180" text-anchor="start">SUMMARY · reports · diff</text>
-        <text x="199" y="274">--land</text>
+        <text x="199" y="274">land</text>
         <text x="199" y="302">you only</text>
       </g>
     </svg>
@@ -186,7 +186,7 @@ opencode --agent orchestrator</pre>
     <div class="row you">
       <div class="stage"><span class="n">4</span><h2>Approve</h2><span class="who">you say go</span></div>
       <div class="cell same">
-        <pre>python .harness/run_plan.py &lt;slug&gt; --lint     # must print: lint OK</pre>
+        <pre>python .harness/run_plan.py lint &lt;slug&gt;     # must print: lint OK</pre>
         <p>The main session shows the plan summary and its <code>Unverified:</code> list, then waits. Nothing runs until you say go.</p>
       </div>
     </div>
@@ -230,7 +230,7 @@ Found: …</pre>
     <div class="row you">
       <div class="stage"><span class="n">8</span><h2>Land and commit</h2><span class="who">you only</span></div>
       <div class="cell same">
-        <pre>python .harness/run_plan.py &lt;slug&gt; --land</pre>
+        <pre>python .harness/run_plan.py land &lt;slug&gt;</pre>
         <p>Applies the worktree's changes to your main tree, copies reports and logs back, and removes the worktree and its branch. On a conflict nothing changes and <code>land.patch</code> is kept. No agent runs this or commits; you review and commit.</p>
       </div>
     </div>

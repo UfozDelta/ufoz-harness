@@ -44,13 +44,13 @@ ships **no** `.claude/settings.json`, so installing never overwrites your permis
 **Runner mode (pi / opencode).** `python .harness/run_plan.py <slug>` drives a free executor (pi by
 default, or `--executor opencode|llama|ollama|claude`) in its own worktree
 `.worktrees/<slug>` **on a clean tree** (no uncommitted changes or untracked files). The runner checks the grader lock, file scope and suppression comments, and
-retries and repairs a failing task. `python .harness/run_plan.py <slug> --land` merges it into your tree with `--ff-only`.
+retries and repairs a failing task. `python .harness/run_plan.py land <slug>` merges it into your tree with `--ff-only`.
 
 **Claude mode.** Once you approve a plan, `run_plan.py <slug> --executor agent:haiku` makes the same worktree the
 runner would use, and the main session spawns `@claude-executor`, a Claude Code subagent that edits
 files in it. That call records a baseline of your tree, and the rerun fails if the agent wrote outside
 its worktree or moved git HEAD (an agent hook tries to block this too, but it may not load). Grade it with
-rerun the same command, land it with `run_plan.py <slug> --land`: the same check and land as
+rerun the same command, land it with `run_plan.py land <slug>`: the same check and land as
 runner mode. The runner is not driving, so there is no automatic retry; the rerun applies the lock,
 scope and acceptance checks afterwards.
 

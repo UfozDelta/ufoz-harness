@@ -46,7 +46,7 @@ python .harness/selftest.py                          # checks the setup, one $0 
 cp .harness/.env.example .harness/.env               # optional: pick planner, models
 claude                                               # or pi / opencode, see below
 # describe the task, approve the plan, then:
-python .harness/run_plan.py <slug> --land            # bring the finished run into your tree
+python .harness/run_plan.py land <slug>              # bring the finished run into your tree
 ```
 
 The main session writes the plan, runs `run_plan.py <slug>` after your go, and reviews the
@@ -73,7 +73,7 @@ this, but Claude Code does not always load agent hooks, so the second call is th
 ```
 python .harness/run_plan.py <slug> --executor agent:haiku   # call 1: worktree: <abs path> + handoff; runs nothing
 python .harness/run_plan.py <slug> --executor agent:haiku   # call 2, after the agent: grade it, report, commit
-python .harness/run_plan.py <slug> --land                   # you: the same land as runner mode
+python .harness/run_plan.py land <slug>                     # you: the same land as runner mode
 ```
 
 Trade-off: the runner is not driving, so there is no automatic retry-with-feedback or repair pass.
@@ -91,7 +91,7 @@ benchmarks measure, and the cheapest.
 
 ```
 python .harness/run_plan.py <slug>            # pi; add --executor opencode
-python .harness/run_plan.py <slug> --land     # you
+python .harness/run_plan.py land <slug>       # you
 ```
 
 ## How it works
@@ -156,7 +156,7 @@ you read the reports and the diff, then run --land. Nobody in this chain commits
      `BUILD: fail <error>`; the build never fails the task.
    - Side-effect wiring (analytics, storage writes, events) gets an "exactly once" check; see
      `.harness/CHECK_PATTERNS.md`.
-3. **Approve.** `python .harness/run_plan.py <slug> --lint` must print `lint OK`. Check the
+3. **Approve.** `python .harness/run_plan.py lint <slug>` must print `lint OK`. Check the
    plan's `Unverified:` list, then say go.
 4. **Execute.** `python .harness/run_plan.py <slug>` (in the background from Claude Code; it can
    take minutes). After your go, Claude keeps going and stops only on a second failure of the
@@ -175,18 +175,20 @@ you read the reports and the diff, then run --land. Nobody in this chain commits
 
 ## Runner flags
 
+Subcommands come first: `land`, `status`, `lint` and `relock-only` take a slug; `pending` and `stats` take none. The old `--flag` forms (`--land`, `--lint`, ...) still work as aliases.
+
 | Flag | Does |
 |---|---|
-| `--land` | your command, not the agent's: apply a finished worktree run here, copy its plan records, remove the worktree and branch ([details](#landing-a-finished-run---land)) |
-| `--lint` | validate the plan and prove every check fails; runs nothing else |
+| `land <slug>` (alias `--land`) | your command, not the agent's: apply a finished worktree run here, copy its plan records, remove the worktree and branch ([details](#landing-a-finished-run---land)) |
+| `lint <slug>` (alias `--lint`) | validate the plan and prove every check fails; runs nothing else |
 | `--only T2` | run one task |
 | `--review [claude[:MODEL]]` | cheap review pass after a fresh full run → `REVIEW.md` (claude only, bare = sonnet; slug goes before it) |
-| `--relock-only` | re-record the check hashes after you edited a check; runs nothing |
-| `--status` | task states, the first failure's tail and the next command; runs nothing |
-| `--pending` | list worktrees not landed yet; runs nothing |
+| `relock-only <slug>` (alias `--relock-only`) | re-record the check hashes after you edited a check; runs nothing |
+| `status <slug>` (alias `--status`) | task states, the first failure's tail and the next command; runs nothing |
+| `pending` (alias `--pending`) | list worktrees not landed yet; runs nothing |
 | `--no-window` | a real run opens a shared Windows Terminal window with a live tab (Windows only, on by default; this or `HARNESS_WINDOW=0` opts out) |
 | `--executor BACKEND[:MODEL]` | which executor writes the code, with an optional model: pi, opencode, claude, local, or `agent:haiku` (the `@claude-executor` agent; run twice, see Claude mode). Default pi; see [Executors](#executors) and [Requirements](#requirements) |
-| `--stats` | cost and time totals (see [Test and measure](#test-and-measure)) |
+| `stats` (alias `--stats`) | cost and time totals (see [Test and measure](#test-and-measure)) |
 | `--timeout S` | per-task executor timeout, default 900 |
 | `--fresh` | a new executor session per task instead of one warm session for the plan |
 | `--session ID` | continue an existing executor session (refused with `--fresh` or `--parallel > 1`) |
@@ -256,7 +258,7 @@ git worktree remove .worktrees/<slug>
 
 ### Landing a finished run: `--land`
 
-`python .harness/run_plan.py <slug> --land` brings a finished run into the main tree. In order it:
+`python .harness/run_plan.py land <slug>` brings a finished run into the main tree. In order it:
 
 1. checks that `.worktrees/<slug>` is a real worktree, no run is in progress (no `run.lock`), every
    task passed and the worktree has no uncommitted changes; otherwise it refuses,
@@ -267,7 +269,7 @@ git worktree remove .worktrees/<slug>
 4. removes the shared-dir junctions (never their targets), the worktree and the branch
    `harness/<slug>`, then prints `landed <slug>: <n> files`.
 
-The agent never runs `--land`; you do, once you are happy with the diff.
+The agent never runs `land`; you do, once you are happy with the diff.
 
 ## Main session without Claude
 
@@ -337,7 +339,7 @@ then scored on hidden tests, the seed's own tests and a tamper diff. `--plan-sou
 - `python .harness/selftest.py --bench`: fair A/B. `@planner` plans once, then the same plan runs
   with the pi executor and with a Claude (Sonnet) executor, both with `--review`; only who writes
   the code differs. Rows go to `.harness/bench.csv`. About $0.50 per run.
-- `python .harness/run_plan.py --stats`: per plan, executor time/tokens/cost from
+- `python .harness/run_plan.py stats`: per plan, executor time/tokens/cost from
   `.harness/metrics.jsonl`, `--review` cost (exact), and planner/reviewer/validator usage read
   from Claude Code's own logs (estimated dollars). The main session's own tokens are not included.
 
