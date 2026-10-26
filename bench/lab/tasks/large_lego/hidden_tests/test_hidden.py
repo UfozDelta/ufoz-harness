@@ -1,8 +1,8 @@
 """Hidden acceptance test, not shown to any arm. Run from the worktree root:
-python -m pytest .harness/bench/tasks/large_lego/hidden_tests/test_hidden.py -q
+python -m pytest bench/lab/tasks/large_lego/hidden_tests/test_hidden.py -q
 
 "Did it actually get built and wired up" checks for the Lego storefront, per
-.harness/bench/tasks/large_lego/plan/plan.md. No browser, no dev server: the
+bench/lab/tasks/large_lego/plan/plan.md. No browser, no dev server: the
 plan's last task (T8) runs `npm run build`, so this test reads the source tree
 and asserts the build output it left behind exists. It never builds itself
 (the scorer's timeout is too tight for that).

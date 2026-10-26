@@ -1,5 +1,5 @@
 """Hidden acceptance test, not shown to any arm. Run from the worktree root:
-python -m pytest .harness/bench/tasks/medium/hidden_tests/test_hidden.py -q
+python -m pytest bench/lab/tasks/medium/hidden_tests/test_hidden.py -q
 
 Covers behavior beyond what the visible T4 suite checks, so an arm can't
 pass just by matching the given tests verbatim.

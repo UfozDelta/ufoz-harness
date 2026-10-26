@@ -12,8 +12,8 @@ and starts `next start` using the current working directory as the app root (`np
 (next to its `package.json`), then run pytest from there:
 
 ```
-cp .harness/bench/tasks/shop/hidden_tests/conftest.py <built-app>/conftest.py
-cp .harness/bench/tasks/shop/hidden_tests/test_s1.py ... test_sN.py <built-app>/
+cp bench/lab/tasks/shop/hidden_tests/conftest.py <built-app>/conftest.py
+cp bench/lab/tasks/shop/hidden_tests/test_s1.py ... test_sN.py <built-app>/
 cd <built-app>
 python -m pytest -q conftest.py test_s1.py test_s2.py ... test_sN.py
 ```

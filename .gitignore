@@ -3,7 +3,7 @@ __pycache__/
 .harness/plans/*/logs/
 .harness/plans/*/land.patch
 .harness/plans/*/main.baseline.json
-.harness/bench/runs/
+bench/lab/runs/
 .harness/metrics.jsonl
 .harness/bench.csv
 .harness/.env
@@ -28,7 +28,10 @@ bench/suite/archive/
 bench/speed/results*.csv
 bench/speed/latency.jsonl
 bench/speed/run.log
-.harness/bench/data/
-.harness/bench/tasks/*/contract.md
+bench/lab/data/
+bench/lab/tasks/*/contract.md
 # per-cell logs saved by verify-bench
 bench/verify/logs/
+# untracked verify outputs (2 files were tracked before bench/lab move)
+bench/verify/results*.csv
+bench/verify/rules_failures.log

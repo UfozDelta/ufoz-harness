@@ -314,7 +314,7 @@ because `Executor.has_sessions` is false there. `--plan` and each run also add `
 rows (`created`, `run_start`, `run_end`) that carry no tokens.
 
 Where the money goes: the executor is free, so Claude cost = planner + main session
-(+ optional review). See `.harness/bench/RESULTS.md` for benchmark numbers.
+(+ optional review). See `bench/lab/RESULTS.md` for benchmark numbers.
 
 ## 6. Environment variables
 

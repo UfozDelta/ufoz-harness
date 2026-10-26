@@ -368,7 +368,7 @@ then scored on hidden tests, the seed's own tests and a tamper diff. `--plan-sou
   agent, 4 = warm server over HTTP with the current fixes (default agent). Startup medians: pi
   1.71 s, opencode over HTTP 3.14 s, opencode `run --attach` 6.78 s. On whole tasks HTTP is about
   equal to `run --attach` (~5% faster, within noise).
-- Staged shop bench, 2026-09-25, one rep each (rows in `.harness/bench/runs/stages.csv`):
+- Staged shop bench, 2026-09-25, one rep each (rows in `bench/lab/runs/stages.csv`):
   K + opencode (rep 3) 59/59 for $1.18 in 22.1 min with no retries; PURE Sonnet (rep 4) 59/59
   for $3.39 in 13.6 min; K + pi (rep 2) 58/59 for $1.47 in 26.4 min, its stage 1 broken by a
   stray untracked root `app/` file. Pitfall: the bench copies untracked files too
@@ -455,7 +455,7 @@ opencode.json                opencode `orchestrator` agent (MAIN.md) + `instruct
 .harness/plans/<slug>/       one plan: plan.md, tasks.json, plan.lock.json, items/, checks/, logs/, REVIEW.md
 .harness/metrics.jsonl       per-task metrics (gitignored)
 .harness/bench.csv           --bench results (gitignored)
-.harness/bench/              lab benchmark on larger frozen tasks
+bench/lab/                     lab benchmark on larger frozen tasks
 bench/speed/                 executor duel and startup latency (duel.py, latency.py)
 bench/suite/                 capability matrix: executor x size x mode (suite.py)
 bench/verify/                orchestrator x planner x executor verification matrix (verify.py)

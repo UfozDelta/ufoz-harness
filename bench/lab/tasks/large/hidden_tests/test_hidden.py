@@ -1,8 +1,8 @@
 """Hidden acceptance test, not shown to any arm. Run from the worktree root:
-python -m pytest .harness/bench/tasks/large/hidden_tests/test_hidden.py -q
+python -m pytest bench/lab/tasks/large/hidden_tests/test_hidden.py -q
 
 Covers PUT/DELETE/filters plus a regression check on the pre-existing
-endpoints, per .harness/bench/tasks/large/plan/plan.md's decisions.
+endpoints, per bench/lab/tasks/large/plan/plan.md's decisions.
 """
 import pytest
 from fastapi.testclient import TestClient

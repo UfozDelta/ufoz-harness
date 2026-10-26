@@ -10,7 +10,7 @@ already built (by contract, not by file) and must keep working.
 A bare Next.js 16.3.6 App Router project in TypeScript: `package.json` (next 16.3.6, react 19.3.0,
 react-dom 19.3.0, typescript, @types/*), `tsconfig.json` (`@/*` path alias to the root), `next.config.ts`,
 `app/layout.tsx`, `app/page.tsx` (placeholder), `.gitignore`. `node_modules` is installed. Node 24.
-See `SEED.md` — reuse `.harness/bench/tasks/crm/seed`, do not copy it.
+See `SEED.md` — reuse `bench/lab/tasks/crm/seed`, do not copy it.
 
 ## Decisions (fixed — do not re-decide; every stage inherits these)
 - **No new dependencies.** No ORM, no UI kit, no Tailwind, no test/payment SDK packages. Styling is

@@ -99,7 +99,7 @@ python .harness/run_plan.py land <slug>  (merges the worktree branch with --ff-o
   `.harness/bench.csv`. About $0.50 per run; run it only when you want numbers.
   Historical opencode benchmark: 1-function task, opencode $0.32 total, Claude $0.56 total (planning
   $0.20 and review $0.12 in both; execution $0 vs $0.25).
-- Lab bench (`.harness/bench/RESULTS.md` in the lab repo): lean plan + Bunny + warm session
+- Lab bench (`bench/lab/RESULTS.md` in the source repo, not shipped in this kit): lean plan + Bunny + warm session
   passed 15/15 and 37/37 hidden tests; build ~2.5 min on a 6-endpoint API and ~10 min on a
   Next.js CRM, $0 executor. Honest caveat: a single Sonnet session was faster and about as
   cheap on every task measured; this harness is for keeping Claude out of execution.
