@@ -35,3 +35,5 @@ bench/verify/logs/
 # untracked verify outputs (2 files were tracked before bench/lab move)
 bench/verify/results*.csv
 bench/verify/rules_failures.log
+# leftover local bench data from before the move to bench/lab/ (could not be moved: access denied)
+.harness/bench/

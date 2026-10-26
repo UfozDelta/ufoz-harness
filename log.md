@@ -138,3 +138,9 @@ Each entry: what happened → fix applied (or open).
 - acceptance ran in cmd.exe so POSIX `! grep`/`test`/`rm` failed → fixed: Git Bash used when found (`find_bash`, `[bash, "-c", cmd]`).
 - lint POSIX error now only when bash missing → fixed: win32 error gated on `not find_bash()`.
 - WSL `System32\bash.exe` deliberately skipped → Open: no Git Bash and WSL only -> cmd.exe.
+
+## 2026-10-25 cleanup batch
+- Executor provider returned `402 Insufficient account funds`: pi wrote empty logs, 0 tokens, exit 0, and the runner burned 3 attempts per task. → Open: runner should detect an empty log + exit 0 and stop with the provider error instead of retrying.
+- Worktree `git add` refuses `.claude/agents/*.md` ("outside your sparse-checkout definition") because `_lf_agents` marks them skip-worktree, so any task editing them fails to commit. → Worked around: keep those files out of task `files`, edit by hand after land. Open.
+- `.harness/bench/runs` could not be moved to `bench/lab/runs` ("access denied", some process holds it); ignored in `.gitignore` for now. Open.
+- Plan acceptance with git pathspec `'!x'` matches everything; exclude needs `':!x'` (bench-relocate T5). → Fixed in that plan; planner brief should say so. Open.
