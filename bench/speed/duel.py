@@ -16,7 +16,7 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TASKS_ROOT = ROOT / ".harness" / "bench" / "tasks"
+TASKS_ROOT = ROOT / "bench" / "lab" / "tasks"
 DEFAULT_MODEL = "opencode/space-bunny-free"
 DEFAULT_MODELS = {"opencode": DEFAULT_MODEL, "pi": DEFAULT_MODEL}
 DEFAULT_THINKING = "medium"

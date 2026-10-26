@@ -640,7 +640,7 @@ def _read_oc_events(url, events, connected, response_holder):
 
 
 def run_trace(name, model=DEFAULT_MODEL, harness="pi", oc_tune=0):
-    task_dir = ROOT / ".harness" / "bench" / "tasks" / name
+    task_dir = ROOT / "bench" / "lab" / "tasks" / name
     prompt = task_prompt(task_dir)
     work_dir = Path(tempfile.mkdtemp(prefix=f"latency-{name}-"))
     seed = task_dir / "seed"
