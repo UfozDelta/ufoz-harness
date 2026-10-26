@@ -6,7 +6,7 @@ Detail: docs/ARCHITECTURE.md section 8 (roles/executors, raw pi call, guards, be
 
 **Override.** Delegable work goes through the harness by default. "Do it here" / "inline" / "no harness" = do that task in-session (no plan, no clean-tree check); that task only unless the user says "always".
 
-**Roles.** You decide, review, accept. `@planner` writes plans. Executors (`--executor BACKEND[:MODEL]`; pi default, `agent:haiku` via `@claude-executor`, opencode/llama/ollama/claude) write code via `.harness/run_plan.py` and never touch git or land; you may commit and land (`python .harness/run_plan.py land <slug>`). Confirm first only for outward-facing or destructive acts.
+**Roles.** You decide, review, accept. `@planner` writes plans. Executors (`--executor BACKEND[:MODEL]`; `agent:haiku` via `@claude-executor` is the default; pi, opencode/llama/ollama/claude) write code via `.harness/run_plan.py` and never touch git or land; you may commit and land (`python .harness/run_plan.py land <slug>`). Confirm first only for outward-facing or destructive acts.
 
 **Subcommands.** `python .harness/run_plan.py land | status | lint | relock-only <slug>`, `python .harness/run_plan.py pending | stats`; old `--flag` forms still work.
 
