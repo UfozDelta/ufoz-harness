@@ -64,6 +64,13 @@ def test_hang_times_out(env, monkeypatch):
         assert ex.client is None  # killed after the cancel grace
 
 
+def test_quota_text_with_end_turn(env, monkeypatch):
+    monkeypatch.setenv("FAKE_ACP", "quota")
+    with AcpExecutor() as ex:
+        r, _ = _run(ex, env)
+    assert r.code == 75
+
+
 def test_limit(env, monkeypatch):
     monkeypatch.setenv("FAKE_ACP", "limit")
     with AcpExecutor() as ex:

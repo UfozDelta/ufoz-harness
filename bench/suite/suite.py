@@ -28,7 +28,7 @@ TASKS = discover_tasks()
 SIZES = sorted(TASKS)
 LEGACY_SIZES = ["small", "medium", "large"]
 MODES = ["serial", "parallel", "multi", "window"]
-EXECUTORS = ["pi", "opencode", "llama", "ollama", "claude"]
+EXECUTORS = ["pi", "opencode", "llama", "ollama", "claude", "acp"]
 
 # Local executors are reached over a URL, not a CLI on PATH; preflight checks the URL is up.
 LOCAL_URLS = {

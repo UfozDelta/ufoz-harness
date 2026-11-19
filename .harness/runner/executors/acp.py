@@ -202,6 +202,7 @@ class AcpExecutor(Executor):
             self.state["text"] = self.state.get("text", "") + text
             self._w(text, line=False)
         elif kind == "tool_call":
+            self.state["tools"] += 1
             name = u.get("name") or u.get("title") or u.get("kind") or "?"
             args = json.dumps(u.get("args") or u.get("rawInput") or {})[:200]
             self._w(f"[toolCall {name}] {args}\n")
@@ -246,7 +247,7 @@ class AcpExecutor(Executor):
     def run(self, brief, log, timeout, feedback=None, session=None, rules=None,
             raw_prompt=None) -> ExecResult:
         usage = {**dict.fromkeys(TOKEN_KEYS, 0), "cost": 0.0}
-        self.state = {"text": "", "ctx": 0}
+        self.state = {"text": "", "ctx": 0, "tools": 0}
         with open(log, "wb") as f:
             self._log, self._eol = f, True
             try:
@@ -290,6 +291,9 @@ class AcpExecutor(Executor):
             code = EXIT_RATE_LIMIT if LIMIT_RE.search(blob) else 1
         elif result.get("stopReason") != "end_turn":
             code = EXIT_RATE_LIMIT if LIMIT_RE.search(self.state["text"]) else 1
+        elif not self.state["tools"] and LIMIT_RE.search(self.state["text"]):
+            # agy reports a spent quota as plain text with end_turn: no tool ran, nothing was done
+            code = EXIT_RATE_LIMIT
         limit = rotate_limit()
         rotate = 0 < limit < self.state["ctx"]
         return ExecResult(code, usage, "" if rotate else self.sid)

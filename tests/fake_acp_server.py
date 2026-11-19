@@ -1,5 +1,5 @@
 """Stdlib-only fake `agy acp` server: JSON-RPC over stdio, behaviour chosen by env FAKE_ACP
-(ok | git | hang | limit)."""
+(ok | git | hang | limit | quota)."""
 import json
 import os
 import sys
@@ -28,7 +28,9 @@ def prompt(rid, sid):
     if MODE == "limit":
         send({"jsonrpc": "2.0", "id": rid, "error": {"code": -32000, "message": "RESOURCE_EXHAUSTED"}})
         return
-    if MODE == "git":
+    if MODE == "quota":  # what real agy does: quota notice as plain text, end_turn, no tools
+        chunk(sid, "Individual quota reached. Please upgrade your subscription. Resets in 162h")
+    elif MODE == "git":
         send({"jsonrpc": "2.0", "id": "7", "method": "session/request_permission",
               "params": {"sessionId": sid,
                          "toolCall": {"toolCallId": "t1", "args": {"CommandLine": "git commit -m x"}},
