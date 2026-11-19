@@ -18,7 +18,6 @@ def env(tmp_path, monkeypatch):
     (tmp_path / ".pi").mkdir()
     (tmp_path / ".pi" / "executor.md").write_text("rules", encoding="utf-8")
     (tmp_path / ".pi" / "deny.json").write_text(json.dumps({"bash": ["git commit"]}), encoding="utf-8")
-    (tmp_path / "brief.md").write_text("the brief", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(AcpExecutor, "_cmd", lambda self: [sys.executable, FAKE])
     monkeypatch.setattr(acp, "CANCEL_GRACE", 1)
@@ -27,7 +26,7 @@ def env(tmp_path, monkeypatch):
 
 
 def _run(ex, tmp, name="log.txt", timeout=20, session=None):
-    r = ex.run(str(tmp / "brief.md"), str(tmp / name), timeout, session=session)
+    r = ex.run("plan.md, section `## T1`", str(tmp / name), timeout, session=session)
     return r, (tmp / name).read_text(encoding="utf-8")
 
 

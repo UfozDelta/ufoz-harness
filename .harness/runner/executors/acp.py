@@ -265,7 +265,8 @@ class AcpExecutor(Executor):
             if self.sid is None:
                 return ExecResult(1, usage, None)
         rules_text = Path(rules or ".pi/executor.md").read_text(encoding="utf-8")
-        text = f"{rules_text}\n\nDo the task described in {Path(brief).read_text(encoding='utf-8')}"
+        # `brief` is a pointer ("plan.md, section ## T1 ..."), not a file: the agent reads it itself
+        text = f"{rules_text}\n\nDo the task described in {brief}"
         if feedback:
             text += ("\n\n## Feedback from previous failed attempt\n"
                      + Path(feedback).read_text(encoding="utf-8"))
