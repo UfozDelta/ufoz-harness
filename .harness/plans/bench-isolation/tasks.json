@@ -1,5 +1,0 @@
-{"slug": "bench-isolation", "tasks": [
- {"id": "T1", "deps": [], "files": ["bench/suite/cells.py"], "acceptance": "python -c \"import sys; sys.path.insert(0,'bench/suite'); import cells, inspect; s=inspect.getsource(cells.prepare_cell); assert 'worktree.ensure' not in s and 'init' in s; assert 'TEMP_ROOT' in inspect.getsource(cells.cleanup_cell)\""},
- {"id": "T2", "deps": ["T1"], "files": ["bench/suite/cells.py"], "acceptance": "python -c \"import sys,tempfile,pathlib,inspect; sys.path.insert(0,'bench/suite'); import cells; d=pathlib.Path(tempfile.mkdtemp()); assert not cells._git_probed(d); (d/'T1.log').write_text('bash: git log --all'); assert cells._git_probed(d); (d/'T1.log').write_text('pytest ok'); assert not cells._git_probed(d); assert '_git_probed' in inspect.getsource(cells._finish)\""},
- {"id": "T3", "deps": ["T2"], "files": [".harness/plans/bench-isolation/SUMMARY.md"], "acceptance": "python -c \"from pathlib import Path; p=Path('.harness/plans/bench-isolation/SUMMARY.md'); assert p.exists() and len(p.read_text(encoding='utf-8')) <= 600\""}
-]}

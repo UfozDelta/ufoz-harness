@@ -1,2 +1,0 @@
-Git Bash on win32: find_bash() in runner/acceptance.py (HARNESS_BASH, ProgramFiles/Git paths, which; skips System32); run_acceptance uses [bash,-c,cmd] when found else shell=True. lint.py imports find_bash, POSIX !/test/rm errors only when bash missing. Tests in tests/test_acceptance.py, tests/test_lint.py; quirks in log.md.
-BUILD: pass

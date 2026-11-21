@@ -1,7 +1,0 @@
-{"slug": "lint-worktree", "tasks": [
- {"id": "T1", "deps": [], "files": [".harness/runner/lint.py"],
-  "acceptance": "python -c \"import sys; sys.path.insert(0,'.harness'); from runner import lint; assert lint.RED_FIRST_TIMEOUT == 60\""},
- {"id": "T2", "deps": ["T1"], "files": ["tests/test_lint_worktree.py"],
-  "acceptance": "python -m pytest tests/test_lint_worktree.py -q -k \"side_effect or timeout_is_warn or main_tree_change\""},
- {"id": "T3", "deps": ["T2"], "files": [".harness/plans/lint-worktree/SUMMARY.md"],
-  "acceptance": "python -c \"from pathlib import Path; p=Path('.harness/plans/lint-worktree/SUMMARY.md'); assert p.exists() and len(p.read_text(encoding='utf-8')) <= 600\""}]}

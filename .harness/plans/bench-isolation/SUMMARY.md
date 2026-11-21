@@ -1,2 +1,0 @@
-bench-isolation: bench/suite/cells.py only. T1: prepare_cell builds a fresh TEMP_ROOT repo from ls-files (excluding bench/suite, .worktrees, .git), seeds work dir, templates plan, one `seed` commit on main; cleanup_cell wipes it, refuses non-suite/outside-TEMP_ROOT paths; no worktree.ensure. T2: GIT_PROBE_PATTERNS + _git_probed scan plan logs for history probing, OR-ed into tampered in _finish/_score_project.
-BUILD: pass

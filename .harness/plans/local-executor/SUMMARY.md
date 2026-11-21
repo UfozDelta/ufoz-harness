@@ -1,2 +1,0 @@
-Merged llama.py+ollama.py into .harness/runner/executors/local.py: one LocalExecutor (name=local, llama flavor) with a FLAVORS dict for the per-backend differences; Llama/OllamaExecutor are thin aliases. REGISTRY serves local/llama/ollama. Merged both test files into tests/test_local_executor.py (parametrized + test_aliases_resolve_to_local). cli.py help, selftest notes, README now document one local backend.
-BUILD: pass

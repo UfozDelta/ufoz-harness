@@ -1,5 +1,0 @@
-{"slug": "trim-docs", "tasks": [
-{"id": "T1", "deps": [], "files": ["docs/ARCHITECTURE.md"], "acceptance": "python .harness/plans/trim-docs/checks/check_t1.py"},
-{"id": "T2", "deps": ["T1"], "files": [".harness/HARNESS.md"], "acceptance": "python .harness/plans/trim-docs/checks/check_t2.py"},
-{"id": "T3", "deps": [], "files": ["log.md", "docs/log-archive.md"], "acceptance": "python .harness/plans/trim-docs/checks/check_t3.py"},
-{"id": "T4", "deps": ["T2", "T3"], "files": [".harness/plans/trim-docs/SUMMARY.md"], "acceptance": "python -c \"from pathlib import Path; p=Path('.harness/plans/trim-docs/SUMMARY.md'); assert p.exists() and len(p.read_text(encoding='utf-8')) <= 600\""}]}
