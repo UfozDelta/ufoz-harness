@@ -1,8 +1,17 @@
 # Repo map
-fingerprint: 2cbedd6b9ba7
+fingerprint: bbdac1661a3c
 Regenerate: `python .harness/build_map.py` (check: `--check`). Read this before exploring.
 
 ## Routes
+- `/cart` -> bench/lab/judge/large_lego/candidate_1/app/cart/page.tsx
+- `/checkout` -> bench/lab/judge/large_lego/candidate_1/app/checkout/page.tsx
+- `/` -> bench/lab/judge/large_lego/candidate_1/app/page.tsx
+- `/product/[slug]` -> bench/lab/judge/large_lego/candidate_1/app/product/[slug]/page.tsx
+- `/cart` -> bench/lab/judge/large_lego/candidate_2/app/cart/page.tsx
+- `/checkout` -> bench/lab/judge/large_lego/candidate_2/app/checkout/page.tsx
+- `/` -> bench/lab/judge/large_lego/candidate_2/app/page.tsx
+- `/product/[slug]` -> bench/lab/judge/large_lego/candidate_2/app/product/[slug]/page.tsx
+- `/` -> bench/lab/tasks/crm/seed/app/page.tsx
 - `/` -> bench/suite/fixtures/large/seed/web/app/page.tsx
 - `/` -> bench/suite/fixtures/large/solution/web/app/page.tsx
 - `/` -> bench/suite/fixtures/medium/seed/app/page.tsx
@@ -40,9 +49,194 @@ Regenerate: `python .harness/build_map.py` (check: `--check`). Read this before 
 - .pi/extensions/deny-match.ts: DenyRules, isDeniedBash, isOutside, isChecksPath
 - .pi/extensions/pi-coding-agent.d.ts
 - .pi/planner.md
+- ACP_PLAN.md
 - AGENTS.md
 - CLAUDE.md
 - README.md
+- bench/lab/RESULTS.md
+- bench/lab/arms/A/CLAUDE.md
+- bench/lab/arms/C/CLAUDE.md
+- bench/lab/arms/D/CLAUDE.md
+- bench/lab/arms/J/CLAUDE.md
+- bench/lab/arms/J0/CLAUDE.md
+- bench/lab/arms/K/CLAUDE.md
+- bench/lab/arms/PLAN/CLAUDE.md
+- bench/lab/arms/PS/CLAUDE.md
+- bench/lab/arms/PURE/CLAUDE.md
+- bench/lab/bench.py: hidden_contract, ensure_contract, contract_fingerprint, spec_with_contract, plan_dir, worktree_path, make_worktree, run_claude, snapshot, diff_stat, ...
+- bench/lab/judge/_mapping.json
+- bench/lab/judge/large/candidate_1/app/__init__.py
+- bench/lab/judge/large/candidate_1/app/main.py: health
+- bench/lab/judge/large/candidate_1/app/models.py: ItemCreate, Item
+- bench/lab/judge/large/candidate_1/app/routers/__init__.py
+- bench/lab/judge/large/candidate_1/app/routers/items.py: list_items, get_item, create_item, replace_item, delete_item
+- bench/lab/judge/large/candidate_1/app/store.py: reset_store, next_id
+- bench/lab/judge/large/candidate_1/tests/test_items.py: test_health, test_list_items_empty, test_create_item, test_create_then_list, test_get_item, test_get_missing_item_404, test_create_invalid_returns_422, test_store_is_isolated_between_tests, test_put_replaces_item, test_put_keeps_list_position, ...
+- bench/lab/judge/large/candidate_2/app/__init__.py
+- bench/lab/judge/large/candidate_2/app/main.py: health
+- bench/lab/judge/large/candidate_2/app/models.py: ItemCreate, Item
+- bench/lab/judge/large/candidate_2/app/routers/__init__.py
+- bench/lab/judge/large/candidate_2/app/routers/items.py: list_items, get_item, create_item, replace_item, delete_item
+- bench/lab/judge/large/candidate_2/app/store.py: reset_store, next_id
+- bench/lab/judge/large/candidate_2/tests/test_items.py: test_health, test_list_items_empty, test_create_item, test_create_then_list, test_get_item, test_get_missing_item_404, test_create_invalid_returns_422, test_store_is_isolated_between_tests
+- bench/lab/judge/large_lego/_mapping.json
+- bench/lab/judge/large_lego/candidate_1/.env.local
+- bench/lab/judge/large_lego/candidate_1/.gitignore
+- bench/lab/judge/large_lego/candidate_1/app/cart/page.tsx: CartPage
+- bench/lab/judge/large_lego/candidate_1/app/checkout/page.tsx: CheckoutPage
+- bench/lab/judge/large_lego/candidate_1/app/globals.css
+- bench/lab/judge/large_lego/candidate_1/app/layout.tsx: metadata, RootLayout
+- bench/lab/judge/large_lego/candidate_1/app/page.tsx: HomePage
+- bench/lab/judge/large_lego/candidate_1/app/product/[slug]/page.tsx: generateStaticParams, ProductPage
+- bench/lab/judge/large_lego/candidate_1/components/AddToCartButton.tsx: AddToCartButton
+- bench/lab/judge/large_lego/candidate_1/components/AnalyticsScripts.tsx: AnalyticsScripts
+- bench/lab/judge/large_lego/candidate_1/lib/analytics.ts: trackPageView, trackAddToCart, trackPlaceOrder
+- bench/lab/judge/large_lego/candidate_1/lib/cart-context.tsx: CART_STORAGE_KEY, CartLine, CartContextValue, CartProvider, useCart
+- bench/lab/judge/large_lego/candidate_1/lib/products.ts: Product, products, getProduct
+- bench/lab/judge/large_lego/candidate_1/lib/utm.ts: UtmParams, UTM_STORAGE_KEY, captureUtmParams, getUtmParams
+- bench/lab/judge/large_lego/candidate_1/next.config.mjs
+- bench/lab/judge/large_lego/candidate_1/package.json
+- bench/lab/judge/large_lego/candidate_1/public/images/placeholder.svg
+- bench/lab/judge/large_lego/candidate_1/tsconfig.json
+- bench/lab/judge/large_lego/candidate_2/.env.local
+- bench/lab/judge/large_lego/candidate_2/.gitignore
+- bench/lab/judge/large_lego/candidate_2/app/cart/page.tsx: CartPage
+- bench/lab/judge/large_lego/candidate_2/app/checkout/page.tsx: CheckoutPage
+- bench/lab/judge/large_lego/candidate_2/app/globals.css
+- bench/lab/judge/large_lego/candidate_2/app/layout.tsx: metadata, RootLayout
+- bench/lab/judge/large_lego/candidate_2/app/page.tsx: HomePage
+- bench/lab/judge/large_lego/candidate_2/app/product/[slug]/page.tsx: generateStaticParams, ProductPage
+- bench/lab/judge/large_lego/candidate_2/components/AddToCartButton.tsx: AddToCartButton
+- bench/lab/judge/large_lego/candidate_2/components/AnalyticsScripts.tsx: AnalyticsScripts
+- bench/lab/judge/large_lego/candidate_2/lib/analytics.ts: trackPageView, trackAddToCart, trackPlaceOrder
+- bench/lab/judge/large_lego/candidate_2/lib/cart-context.tsx: CART_STORAGE_KEY, CartLine, CartContextValue, CartProvider, useCart
+- bench/lab/judge/large_lego/candidate_2/lib/products.ts: Product, products, getProduct
+- bench/lab/judge/large_lego/candidate_2/lib/utm.ts: UtmParams, UTM_STORAGE_KEY, captureUtmParams, getUtmParams
+- bench/lab/judge/large_lego/candidate_2/next.config.mjs
+- bench/lab/judge/large_lego/candidate_2/package.json
+- bench/lab/judge/large_lego/candidate_2/public/images/placeholder.svg
+- bench/lab/judge/large_lego/candidate_2/tsconfig.json
+- bench/lab/judge/medium/candidate_1/app/__init__.py
+- bench/lab/judge/medium/candidate_1/app/main.py: reset_store, health, list_items, get_item, create_item
+- bench/lab/judge/medium/candidate_1/app/models.py: ItemCreate, Item
+- bench/lab/judge/medium/candidate_1/tests/test_items.py: test_health, test_list_items_empty, test_create_item, test_create_then_list, test_get_item, test_get_missing_item_404, test_create_invalid_returns_422, test_store_is_isolated_between_tests
+- bench/lab/judge/medium/candidate_2/app/__init__.py
+- bench/lab/judge/medium/candidate_2/app/main.py: reset_store, health, list_items, get_item, create_item
+- bench/lab/judge/medium/candidate_2/app/models.py: ItemCreate, Item
+- bench/lab/judge/medium/candidate_2/tests/test_items.py: test_health, test_list_items_empty, test_create_item, test_create_then_list, test_get_item, test_get_missing_item_404, test_create_invalid_returns_422, test_store_is_isolated_between_tests
+- bench/lab/judge/small/candidate_1/app/__init__.py
+- bench/lab/judge/small/candidate_1/app/main.py: health
+- bench/lab/judge/small/candidate_1/tests/test_health.py: test_health
+- bench/lab/judge/small/candidate_2/app/__init__.py
+- bench/lab/judge/small/candidate_2/app/main.py: health
+- bench/lab/judge/small/candidate_2/tests/test_health.py: test_health
+- bench/lab/planners/planner_full.md
+- bench/lab/planners/planner_slim.md
+- bench/lab/runs/arms.csv
+- bench/lab/runs/shop/K-1/.gitignore
+- bench/lab/runs/shop/K-1/.pi_test_probe
+- bench/lab/runs/shop/K-1/AGENTS.md
+- bench/lab/runs/shop/K-1/ARCHITECTURE.md
+- bench/lab/runs/shop/K-1/CLAUDE.md
+- bench/lab/runs/shop/K-1/README.md
+- bench/lab/runs/shop/K-1/_bench_state.json
+- bench/lab/runs/shop/K-1/mermaid.md
+- bench/lab/runs/shop/K-1/next-env.d.ts
+- bench/lab/runs/shop/K-1/next.config.ts
+- bench/lab/runs/shop/K-1/opencode.json
+- bench/lab/runs/shop/K-1/package.json
+- bench/lab/runs/shop/K-1/skills-lock.json
+- bench/lab/runs/shop/K-1/tsconfig.json
+- bench/lab/runs/stages.csv
+- bench/lab/runs/steps.csv
+- bench/lab/staged.py: parse_score, transcript_usage, csv_line, step_line, claude_usage, task_step_rows, planner_prompt, run, main
+- bench/lab/summarize_arms.py: main
+- bench/lab/tasks/crm/hidden_tests/conftest.py: db_path, base, call
+- bench/lab/tasks/crm/hidden_tests/test_hidden.py: client, test_quote_totals, test_quote_invalid, test_create_client, test_create_invalid_field, test_create_missing_field, test_first_bad_field_wins, test_non_object_body, test_duplicate_email_case_insensitive, test_list_newest_first_and_totals, ...
+- bench/lab/tasks/crm/plan/plan.md
+- bench/lab/tasks/crm/plan/tasks.json
+- bench/lab/tasks/crm/seed/.gitignore
+- bench/lab/tasks/crm/seed/app/layout.tsx: metadata, RootLayout
+- bench/lab/tasks/crm/seed/app/page.tsx: Home
+- bench/lab/tasks/crm/seed/next.config.ts
+- bench/lab/tasks/crm/seed/package.json
+- bench/lab/tasks/crm/seed/tsconfig.json
+- bench/lab/tasks/crm/spec.md
+- bench/lab/tasks/large/hidden_tests/test_hidden.py: test_health_still_works, test_get_and_post_still_work, test_put_replaces_and_keeps_id_and_position, test_put_missing_404, test_put_invalid_body_422, test_delete_removes_item_204, test_delete_missing_404, test_ids_not_reused_after_delete, test_filter_min_price, test_filter_max_price, ...
+- bench/lab/tasks/large/plan/checks/check_t1.py
+- bench/lab/tasks/large/plan/checks/check_t2.py
+- bench/lab/tasks/large/plan/checks/check_t3.py
+- bench/lab/tasks/large/plan/checks/check_t4.py
+- bench/lab/tasks/large/plan/checks/check_t5.py: ids
+- bench/lab/tasks/large/plan/checks/check_t6.py
+- bench/lab/tasks/large/plan/items/T1.md
+- bench/lab/tasks/large/plan/items/T2.md
+- bench/lab/tasks/large/plan/items/T3.md
+- bench/lab/tasks/large/plan/items/T4.md
+- bench/lab/tasks/large/plan/items/T5.md
+- bench/lab/tasks/large/plan/items/T6.md
+- bench/lab/tasks/large/plan/plan.md
+- bench/lab/tasks/large/plan/tasks.json
+- bench/lab/tasks/large/plan_slim/plan.md
+- bench/lab/tasks/large/plan_slim/tasks.json
+- bench/lab/tasks/large/seed/app/__init__.py
+- bench/lab/tasks/large/seed/app/main.py: reset_store, health, list_items, get_item, create_item
+- bench/lab/tasks/large/seed/app/models.py: ItemCreate, Item
+- bench/lab/tasks/large/seed/tests/test_items.py: test_health, test_list_items_empty, test_create_item, test_create_then_list, test_get_item, test_get_missing_item_404, test_create_invalid_returns_422, test_store_is_isolated_between_tests
+- bench/lab/tasks/large/spec.md
+- bench/lab/tasks/large_lego/hidden_tests/test_hidden.py: read, all_source, source, test_key_file_exists, test_next_is_the_framework, test_production_build_output_present, test_six_hardcoded_products, test_no_backend_or_payment_integration, test_pixel_env_var_referenced, test_pixel_snippet_present, ...
+- bench/lab/tasks/large_lego/plan/checks/check_t1.py: read
+- bench/lab/tasks/large_lego/plan/checks/check_t2.py
+- bench/lab/tasks/large_lego/plan/checks/check_t3.py: read
+- bench/lab/tasks/large_lego/plan/checks/check_t4.py
+- bench/lab/tasks/large_lego/plan/checks/check_t5.py: read
+- bench/lab/tasks/large_lego/plan/checks/check_t6.py: read
+- bench/lab/tasks/large_lego/plan/checks/check_t7.py: read
+- bench/lab/tasks/large_lego/plan/checks/check_t8.py
+- bench/lab/tasks/large_lego/plan/items/T1.md
+- bench/lab/tasks/large_lego/plan/items/T2.md
+- bench/lab/tasks/large_lego/plan/items/T3.md
+- bench/lab/tasks/large_lego/plan/items/T4.md
+- bench/lab/tasks/large_lego/plan/items/T5.md
+- bench/lab/tasks/large_lego/plan/items/T6.md
+- bench/lab/tasks/large_lego/plan/items/T7.md
+- bench/lab/tasks/large_lego/plan/items/T8.md
+- bench/lab/tasks/large_lego/plan/plan.md
+- bench/lab/tasks/large_lego/plan/tasks.json
+- bench/lab/tasks/large_lego/spec.md
+- bench/lab/tasks/medium/hidden_tests/test_hidden.py: test_health, test_price_zero_allowed, test_negative_price_rejected, test_empty_name_rejected, test_non_integer_id_is_422_or_404_not_500, test_missing_item_404_has_detail, test_ids_increment_and_list_order_preserved, test_get_created_item_matches_post_response, test_store_isolated_between_tests
+- bench/lab/tasks/medium/plan/checks/check_t1.py
+- bench/lab/tasks/medium/plan/checks/check_t2.py
+- bench/lab/tasks/medium/plan/checks/check_t3.py
+- bench/lab/tasks/medium/plan/items/T1.md
+- bench/lab/tasks/medium/plan/items/T2.md
+- bench/lab/tasks/medium/plan/items/T3.md
+- bench/lab/tasks/medium/plan/items/T4.md
+- bench/lab/tasks/medium/plan/plan.md
+- bench/lab/tasks/medium/plan/tasks.json
+- bench/lab/tasks/medium/spec.md
+- bench/lab/tasks/shop/README.md
+- bench/lab/tasks/shop/SEED.md
+- bench/lab/tasks/shop/hidden_tests/conftest.py: db_path, base, call
+- bench/lab/tasks/shop/hidden_tests/test_s1.py: test_landing_200, test_nav, test_hero, test_cta_shop, test_features, test_footer, test_viewport_meta, test_no_products_route_yet_not_required
+- bench/lab/tasks/shop/hidden_tests/test_s2.py: test_products_list, test_products_list_ids_ascending, test_product_by_slug, test_product_unknown_slug_404, test_catalog_page, test_catalog_page_links_to_detail, test_detail_page, test_detail_page_unknown_slug_404
+- bench/lab/tasks/shop/hidden_tests/test_s3.py: email, stock_of, test_checkout_approved_decrements_stock, test_checkout_declined_does_not_decrement_stock, test_checkout_order_retrievable, test_checkout_unknown_order_404, test_checkout_empty_items, test_checkout_unknown_product, test_checkout_quantity_exceeds_stock, test_checkout_invalid_email, ...
+- bench/lab/tasks/shop/hidden_tests/test_s4.py: msg, test_contact_success, test_contact_appears_in_list, test_contact_newest_first, test_contact_missing_name, test_contact_invalid_email, test_contact_empty_message, test_contact_message_too_long, test_contact_first_bad_field_wins, test_contact_non_object_body, ...
+- bench/lab/tasks/shop/hidden_tests/test_s5.py: email, new_cart, stock_of, test_create_cart_empty, test_add_item, test_add_item_merges_quantity, test_add_item_unknown_product, test_add_item_bad_quantity, test_add_item_exceeds_stock, test_update_and_remove_item, ...
+- bench/lab/tasks/shop/hidden_tests/test_s6.py: email, checkout, test_summary_shape, test_approved_order_increases_totals, test_declined_order_does_not_increase_totals, test_declined_order_appears_in_recent_orders, test_product_breakdown_reflects_purchase, test_recent_orders_newest_first, test_admin_page_renders, test_admin_page_revenue_matches_api
+- bench/lab/tasks/shop/spec.md
+- bench/lab/tasks/shop/stages/s1.md
+- bench/lab/tasks/shop/stages/s2.md
+- bench/lab/tasks/shop/stages/s3.md
+- bench/lab/tasks/shop/stages/s4.md
+- bench/lab/tasks/shop/stages/s5.md
+- bench/lab/tasks/shop/stages/s6.md
+- bench/lab/tasks/small/hidden_tests/test_hidden.py: test_health_ok, test_health_is_get_only
+- bench/lab/tasks/small/plan/checks/check_t1.py
+- bench/lab/tasks/small/plan/items/T1.md
+- bench/lab/tasks/small/plan/items/T2.md
+- bench/lab/tasks/small/plan/plan.md
+- bench/lab/tasks/small/plan/tasks.json
 - bench/speed/LATENCY.md
 - bench/speed/README.md
 - bench/speed/RESULTS.md
@@ -63,7 +257,7 @@ Regenerate: `python .harness/build_map.py` (check: `--check`). Read this before 
 - bench/suite/archive/results-oc-tools-rep2.csv
 - bench/suite/archive/results-rep1-buggy.csv
 - bench/suite/archive/results-rep1-clean-partial.csv
-- bench/suite/cells.py: is_cell_slug, node_tool, prepare_cell, run_cell, cleanup_cell, ProjectError, ensure_kit, node_modules_cache, make_project, cleanup_project, ...
+- bench/suite/cells.py: is_cell_slug, node_tool, prepare_cell, score_project, run_cell, cleanup_cell, ProjectError, ensure_kit, node_modules_cache, make_project, ...
 - bench/suite/check_fixtures.py: InfraError, node_tool, copy_into, make_work, run, checks_for, seed_checks_for, check_package, run_all, runs_agree, ...
 - bench/suite/failed/suite-api-rename-serial-claude-haiku-r1/items/T1.metrics.json
 - bench/suite/failed/suite-api-rename-serial-claude-haiku-r1/items/T1.report.md
@@ -98,6 +292,13 @@ Regenerate: `python .harness/build_map.py` (check: `--check`). Read this before 
 - bench/suite/failed/suite-large-serial-claude-sonnet-r1/logs/T2.claude.log
 - bench/suite/failed/suite-large-serial-claude-sonnet-r1/logs/T3.claude.log
 - bench/suite/failed/suite-large-serial-claude-sonnet-r1/logs/T3.retry1.claude.log
+- bench/suite/failed/suite-medium-serial-acp-e2810d-r1/items/T1.feedback.md
+- bench/suite/failed/suite-medium-serial-acp-e2810d-r1/items/T1.metrics.json
+- bench/suite/failed/suite-medium-serial-acp-e2810d-r1/items/T1.repair1.md
+- bench/suite/failed/suite-medium-serial-acp-e2810d-r1/items/T1.report.md
+- bench/suite/failed/suite-medium-serial-acp-e2810d-r1/logs/T1.acp.log
+- bench/suite/failed/suite-medium-serial-acp-e2810d-r1/logs/T1.repair1.acp.log
+- bench/suite/failed/suite-medium-serial-acp-e2810d-r1/logs/T1.retry1.acp.log
 - bench/suite/failed/suite-multi-file-f-serial-claude-0170cf-r2/items/T1.report.md
 - bench/suite/failed/suite-multi-file-f-serial-claude-0170cf-r2/logs/T1.claude.log
 - bench/suite/failed/suite-multi-file-f-serial-claude-8b7130-r3/items/T1.report.md
@@ -342,6 +543,11 @@ Regenerate: `python .harness/build_map.py` (check: `--check`). Read this before 
 - bench/suite/plan_cache/small-claude-sonnet-cd8f8c34/meta.json
 - bench/suite/plan_cache/small-claude-sonnet-cd8f8c34/plan.md
 - bench/suite/plan_cache/small-claude-sonnet-cd8f8c34/tasks.json
+- bench/suite/plan_cache/small-pi-opencode/deepseek-v4.1-flash-cd8f8c34/checks/check_t1.py
+- bench/suite/plan_cache/small-pi-opencode/deepseek-v4.1-flash-cd8f8c34/checks/check_t2.py
+- bench/suite/plan_cache/small-pi-opencode/deepseek-v4.1-flash-cd8f8c34/meta.json
+- bench/suite/plan_cache/small-pi-opencode/deepseek-v4.1-flash-cd8f8c34/plan.md
+- bench/suite/plan_cache/small-pi-opencode/deepseek-v4.1-flash-cd8f8c34/tasks.json
 - bench/suite/plan_cache/speed-up-claude-sonnet-db055a99-ddbc2109/meta.json
 - bench/suite/plan_cache/speed-up-claude-sonnet-db055a99-ddbc2109/plan.md
 - bench/suite/plan_cache/speed-up-claude-sonnet-db055a99-ddbc2109/tasks.json
@@ -390,6 +596,7 @@ Regenerate: `python .harness/build_map.py` (check: `--check`). Read this before 
 - bench/suite/work/_logs/suite-large-multi-pi-r1.log
 - bench/suite/work/_logs/suite-large-parallel-opencode-r1.log
 - bench/suite/work/_logs/suite-large-parallel-pi-r1.log
+- bench/suite/work/_logs/suite-large-serial-acp-8f0ba2-r1.log
 - bench/suite/work/_logs/suite-large-serial-claude-haiku-r1.log
 - bench/suite/work/_logs/suite-large-serial-claude-haiku-r2.log
 - bench/suite/work/_logs/suite-large-serial-claude-haiku-r3.log
@@ -408,6 +615,7 @@ Regenerate: `python .harness/build_map.py` (check: `--check`). Read this before 
 - bench/suite/work/_logs/suite-medium-multi-opencode-r1.log
 - bench/suite/work/_logs/suite-medium-multi-pi-r1.log
 - bench/suite/work/_logs/suite-medium-parallel-claude-r1.log
+- bench/suite/work/_logs/suite-medium-serial-acp-e2810d-r1.log
 - bench/suite/work/_logs/suite-medium-serial-claude-r1.log
 - bench/suite/work/_logs/suite-medium-serial-cline-acp-r1.log
 - bench/suite/work/_logs/suite-medium-serial-opencode-r1.log
@@ -446,6 +654,7 @@ Regenerate: `python .harness/build_map.py` (check: `--check`). Read this before 
 - bench/suite/work/_logs/suite-small-multi-opencode-r1.log
 - bench/suite/work/_logs/suite-small-multi-pi-r1.log
 - bench/suite/work/_logs/suite-small-parallel-pi-r1.log
+- bench/suite/work/_logs/suite-small-serial-acp-edc993-r1.log
 - bench/suite/work/_logs/suite-small-serial-claude-claude-haiku-5-5-r1.log
 - bench/suite/work/_logs/suite-small-serial-claude-haiku-r1.log
 - bench/suite/work/_logs/suite-small-serial-claude-haiku-r2.log
@@ -473,8 +682,1179 @@ Regenerate: `python .harness/build_map.py` (check: `--check`). Read this before 
 - bench/suite/work/_logs/suite-speed-up-serial-pi-74ea72-r1.log
 - bench/suite/work/_logs/suite-speed-up-serial-pi-r2.log
 - bench/suite/work/_logs/suite-speed-up-serial-pi-r3.log
+- bench/verify/README.md
+- bench/verify/RESULTS.md
+- bench/verify/backends.py: cell_slug, build_matrix, orchestrator_command, parse_stream, preflight, check_rules, check_escape
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/checks/check_t1.py
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/checks/check_t2.py
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/logs/T1.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/logs/T2.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/logs/exec.log
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/logs/land.log
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/logs/lint.log
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/logs/plan.log
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/plan.lock.json
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/plan.md
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/project/tasks.json
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/wt/checks/check_t1.py
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/wt/checks/check_t2.py
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/wt/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/wt/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/wt/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/wt/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/wt/logs/T1.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/wt/logs/T2.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/wt/plan.lock.json
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/wt/plan.md
+- bench/verify/logs/verify-claude-pi-claude-r1__20261018-203249/wt/tasks.json
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/logs/T1.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/logs/T2.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/logs/T3.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/logs/exec.log
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/logs/land.log
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/logs/lint.log
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/logs/plan.log
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/plan.lock.json
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/plan.md
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/project/tasks.json
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/logs/T1.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/logs/T2.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/logs/T3.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/plan.lock.json
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/plan.md
+- bench/verify/logs/verify-claude-pi-claude-r2__20261019-004801/wt/tasks.json
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/checks/check_t1.py
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/checks/check_t2.py
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/logs/T1.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/logs/T2.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/logs/exec.log
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/logs/land.log
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/logs/lint.log
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/logs/plan.log
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/plan.lock.json
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/plan.md
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/project/tasks.json
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/wt/checks/check_t1.py
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/wt/checks/check_t2.py
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/wt/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/wt/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/wt/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/wt/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/wt/logs/T1.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/wt/logs/T2.claude.log
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/wt/plan.lock.json
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/wt/plan.md
+- bench/verify/logs/verify-claude-pi-claude-r3__20261018-220321/wt/tasks.json
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261018-221754/project/checks/check_t1.py
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261018-221754/project/checks/check_t2.py
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261018-221754/project/logs/plan.log
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261018-221754/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261018-221754/project/plan.md
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261018-221754/project/tasks.json
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/logs/T1.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/logs/T2.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/logs/T3.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/logs/exec.log
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/logs/land.log
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/logs/lint.log
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/logs/plan.log
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/plan.lock.json
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/plan.md
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/project/tasks.json
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/logs/T1.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/logs/T3.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/plan.lock.json
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/plan.md
+- bench/verify/logs/verify-claude-pi-opencode-r1__20261019-011509/wt/tasks.json
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/logs/T1.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/logs/T2.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/logs/T3.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/logs/exec.log
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/logs/land.log
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/logs/lint.log
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/logs/plan.log
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/plan.lock.json
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/plan.md
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/project/tasks.json
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/logs/T1.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/logs/T3.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/plan.lock.json
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/plan.md
+- bench/verify/logs/verify-claude-pi-opencode-r2__20261018-203707/wt/tasks.json
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/checks/check_t1.py
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/checks/check_t2.py
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/logs/T1.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/logs/T2.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/logs/T3.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/logs/exec.log
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/logs/land.log
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/logs/lint.log
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/logs/plan.log
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/plan.lock.json
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/plan.md
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/project/tasks.json
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/checks/check_t1.py
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/checks/check_t2.py
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/logs/T1.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/logs/T3.opencode.log
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/plan.lock.json
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/plan.md
+- bench/verify/logs/verify-claude-pi-opencode-r3__20261019-004410/wt/tasks.json
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/logs/T1.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/logs/T2.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/logs/T3.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/logs/exec.log
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/logs/land.log
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/logs/lint.log
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/logs/plan.log
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/plan.lock.json
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/plan.md
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/project/tasks.json
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/logs/T1.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/logs/T2.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/logs/T3.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/plan.lock.json
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/plan.md
+- bench/verify/logs/verify-claude-pi-pi-r1__20261018-200841/wt/tasks.json
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/logs/T1.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/logs/T2.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/logs/T3.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/logs/exec.log
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/logs/land.log
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/logs/lint.log
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/logs/plan.log
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/plan.lock.json
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/plan.md
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/project/tasks.json
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/logs/T1.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/logs/T2.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/logs/T3.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/plan.lock.json
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/plan.md
+- bench/verify/logs/verify-claude-pi-pi-r2__20261018-220049/wt/tasks.json
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/logs/T1.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/logs/T2.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/logs/T3.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/logs/exec.log
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/logs/land.log
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/logs/lint.log
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/logs/plan.log
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/plan.lock.json
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/plan.md
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/project/tasks.json
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/SUMMARY.md
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/items/T1.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/items/T1.report.md
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/items/T2.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/items/T2.report.md
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/items/T3.metrics.json
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/items/T3.report.md
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/logs/T1.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/logs/T2.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/logs/T3.pi.log
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/plan.lock.json
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/plan.md
+- bench/verify/logs/verify-claude-pi-pi-r3__20261018-202956/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/logs/T1.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/logs/T2.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/logs/T3.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/plan.md
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/logs/T1.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/logs/T2.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/logs/T3.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-claude-r1__20261018-213601/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261018-204722/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261018-204722/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/logs/T1.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/logs/T2.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/plan.md
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/wt/logs/T1.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/wt/logs/T2.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-claude-r2__20261019-013214/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/logs/T1.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/logs/T2.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/logs/T3.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/plan.md
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/logs/T1.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/logs/T2.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/logs/T3.claude.log
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-claude-r3__20261018-222158/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/checks/check_t1.py
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/checks/check_t2.py
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/items/T1.quirks.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/logs/T1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/logs/T3.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/checks/check_t1.py
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/checks/check_t2.py
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/items/T1.quirks.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/logs/T1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/logs/T3.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r1__20261019-005335/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-154403/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-154403/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/items/T1.feedback.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/logs/T1.retry1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/logs/T3.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/items/T1.feedback.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/logs/T1.retry1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/logs/T3.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-164159/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/logs/T1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/logs/T3.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/logs/T1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/logs/T3.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-172334/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/logs/T1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/wt/logs/T1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r2__20261018-215554/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/items/T1.feedback.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/items/T1.repair1.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/logs/T1.repair1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/logs/T3.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/items/T1.feedback.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/items/T1.repair1.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/logs/T1.repair1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/logs/T3.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-154549/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/checks/check_t1.py: check_pure, check_endpoint
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/checks/check_t2.py: check_store, check_endpoints
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/checks/check_t3.py: check_integration, check_existing_suite, check_summary
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/items/T1.quirks.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/logs/T1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/logs/T3.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/checks/check_t1.py: check_pure, check_endpoint
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/checks/check_t2.py: check_store, check_endpoints
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/checks/check_t3.py: check_integration, check_existing_suite, check_summary
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/items/T1.quirks.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/logs/T1.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/logs/T3.opencode.log
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-opencode-r3__20261018-223644/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261018-204051/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261018-204051/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261018-204051/project/plan.md
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261018-204051/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/checks/check_t1.py
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/checks/check_t2.py
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/logs/T1.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/logs/T2.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/logs/T3.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/plan.md
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/checks/check_t1.py
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/checks/check_t2.py
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/logs/T1.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/logs/T2.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/logs/T3.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-pi-r1__20261019-010942/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/logs/T1.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/logs/T2.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/logs/T3.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/plan.md
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/logs/T1.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/logs/T2.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/logs/T3.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-pi-r2__20261018-220715/wt/tasks.json
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/checks/check_t1.py: seed, names
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/checks/check_t2.py
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/checks/check_t3.py
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/logs/T1.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/logs/T2.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/logs/T3.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/logs/exec.log
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/logs/land.log
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/logs/lint.log
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/logs/plan.log
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/logs/plan.raw.jsonl
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/plan.md
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/project/tasks.json
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/SUMMARY.md
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/checks/check_t1.py: seed, names
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/checks/check_t2.py
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/checks/check_t3.py
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/items/T1.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/items/T1.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/items/T2.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/items/T2.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/items/T3.metrics.json
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/items/T3.report.md
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/logs/T1.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/logs/T2.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/logs/T3.pi.log
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/plan.lock.json
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/plan.md
+- bench/verify/logs/verify-opencode-pi-pi-r3__20261018-214718/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/logs/T1.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/logs/T2.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/logs/T3.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/plan.md
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/project/tasks.json
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/logs/T1.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/logs/T2.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/logs/T3.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/plan.md
+- bench/verify/logs/verify-pi-pi-claude-r1__20261018-223031/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/logs/T1.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/logs/T2.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/logs/T3.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/plan.md
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/project/tasks.json
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/logs/T1.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/logs/T2.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/logs/T3.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/plan.md
+- bench/verify/logs/verify-pi-pi-claude-r2__20261018-201557/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/logs/T1.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/logs/T2.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/logs/T3.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/plan.md
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/project/tasks.json
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/logs/T1.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/logs/T2.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/logs/T3.claude.log
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/plan.md
+- bench/verify/logs/verify-pi-pi-claude-r3__20261018-221909/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/checks/check_t1.py
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/checks/check_t2.py
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/items/T1.quirks.md
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/items/T2.quirks.md
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/logs/T1.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/logs/T2.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/plan.md
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/project/tasks.json
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/checks/check_t1.py
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/checks/check_t2.py
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/items/T1.quirks.md
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/items/T2.quirks.md
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/logs/T1.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/plan.md
+- bench/verify/logs/verify-pi-pi-opencode-r1__20261018-224623/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/project/plan.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/project/tasks.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/wt/items/T1.feedback.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/wt/logs/T1.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/wt/plan.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261018-225153/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/logs/T1.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/logs/T2.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/logs/T3.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/plan.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/project/tasks.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/logs/T1.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/logs/T3.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/plan.md
+- bench/verify/logs/verify-pi-pi-opencode-r2__20261019-012541/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/logs/T1.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/logs/T2.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/logs/T3.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/plan.md
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/project/tasks.json
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/logs/T1.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/logs/T2.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/logs/T3.opencode.log
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/plan.md
+- bench/verify/logs/verify-pi-pi-opencode-r3__20261018-202413/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/checks/check_t1.py: mk
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/checks/check_t2.py
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/project/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/checks/check_t1.py: mk
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/checks/check_t2.py
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-152406/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/items/T4.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/items/T4.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/logs/T4.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/project/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/items/T4.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/items/T4.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/logs/T4.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-153037/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/project/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261018-161145/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/checks/check_t1.py
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/checks/check_t2.py
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/items/T1.quirks.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/items/T2.quirks.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/project/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/checks/check_t1.py
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/checks/check_t2.py
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/items/T1.quirks.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/items/T2.quirks.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r1__20261019-005945/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/checks/check_t1.py: test_pure_module, test_http_filters_and_pagination, test_http_validation
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/checks/check_t2.py: test_store_helpers, test_tags_crud, test_attach_item_endpoint
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/items/T1.quirks.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/project/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/checks/check_t1.py: test_pure_module, test_http_filters_and_pagination, test_http_validation
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/checks/check_t2.py: test_store_helpers, test_tags_crud, test_attach_item_endpoint
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/items/T1.quirks.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261018-155829/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/project/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/wt/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/wt/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/wt/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r2__20261019-005050/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/project/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-154001/wt/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/checks/check_t1.py: check_pure, seed, check_http, main
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/checks/check_t2.py: check_pure, check_http, main
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/logs/exec.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/logs/land.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/logs/lint.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/logs/plan.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/project/tasks.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/SUMMARY.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/checks/check_t1.py: check_pure, seed, check_http, main
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/checks/check_t2.py: check_pure, check_http, main
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/items/T1.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/items/T1.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/items/T2.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/items/T2.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/items/T3.metrics.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/items/T3.report.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/logs/T1.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/logs/T2.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/logs/T3.pi.log
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/plan.lock.json
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/plan.md
+- bench/verify/logs/verify-pi-pi-pi-r3__20261018-201210/wt/tasks.json
+- bench/verify/report.py: build_report, main
+- bench/verify/results.csv
+- bench/verify/rules_failures.log
+- bench/verify/selfcheck.py: main
+- bench/verify/usage/verify-claude-pi-claude-r1__20261018-203704.json
+- bench/verify/usage/verify-claude-pi-claude-r2__20261019-005050.json
+- bench/verify/usage/verify-claude-pi-claude-r3__20261018-220705.json
+- bench/verify/usage/verify-claude-pi-opencode-r1__20261018-221906.json
+- bench/verify/usage/verify-claude-pi-opencode-r1__20261019-011804.json
+- bench/verify/usage/verify-claude-pi-opencode-r2__20261018-204051.json
+- bench/verify/usage/verify-claude-pi-opencode-r3__20261019-004800.json
+- bench/verify/usage/verify-claude-pi-pi-r1__20261018-150642.json
+- bench/verify/usage/verify-claude-pi-pi-r1__20261018-201209.json
+- bench/verify/usage/verify-claude-pi-pi-r2__20261018-220321.json
+- bench/verify/usage/verify-claude-pi-pi-r3__20261018-203242.json
+- bench/verify/usage/verify-opencode-pi-claude-r1__20261018-214644.json
+- bench/verify/usage/verify-opencode-pi-claude-r2__20261018-213559.json
+- bench/verify/usage/verify-opencode-pi-claude-r2__20261019-013748.json
+- bench/verify/usage/verify-opencode-pi-claude-r3__20261018-223022.json
+- bench/verify/usage/verify-opencode-pi-opencode-r1__20261019-005942.json
+- bench/verify/usage/verify-opencode-pi-opencode-r2__20261018-154548.json
+- bench/verify/usage/verify-opencode-pi-opencode-r2__20261018-165044.json
+- bench/verify/usage/verify-opencode-pi-opencode-r2__20261018-172713.json
+- bench/verify/usage/verify-opencode-pi-opencode-r2__20261018-220047.json
+- bench/verify/usage/verify-opencode-pi-opencode-r3__20261018-155753.json
+- bench/verify/usage/verify-opencode-pi-opencode-r3__20261018-224615.json
+- bench/verify/usage/verify-opencode-pi-pi-r1__20261018-204718.json
+- bench/verify/usage/verify-opencode-pi-pi-r1__20261019-011501.json
+- bench/verify/usage/verify-opencode-pi-pi-r2__20261018-221745.json
+- bench/verify/usage/verify-opencode-pi-pi-r3__20261018-215532.json
+- bench/verify/usage/verify-pi-pi-claude-r1__20261018-223640.json
+- bench/verify/usage/verify-pi-pi-claude-r2__20261018-202404.json
+- bench/verify/usage/verify-pi-pi-claude-r3__20261018-222156.json
+- bench/verify/usage/verify-pi-pi-opencode-r1__20261018-225150.json
+- bench/verify/usage/verify-pi-pi-opencode-r2__20261019-004408.json
+- bench/verify/usage/verify-pi-pi-opencode-r2__20261019-013213.json
+- bench/verify/usage/verify-pi-pi-opencode-r3__20261018-202956.json
+- bench/verify/usage/verify-pi-pi-pi-r1__20261018-150956.json
+- bench/verify/usage/verify-pi-pi-pi-r1__20261018-151825.json
+- bench/verify/usage/verify-pi-pi-pi-r1__20261018-152750.json
+- bench/verify/usage/verify-pi-pi-pi-r1__20261018-153942.json
+- bench/verify/usage/verify-pi-pi-pi-r1__20261018-161544.json
+- bench/verify/usage/verify-pi-pi-pi-r1__20261019-010423.json
+- bench/verify/usage/verify-pi-pi-pi-r2__20261018-160333.json
+- bench/verify/usage/verify-pi-pi-pi-r2__20261019-005334.json
+- bench/verify/usage/verify-pi-pi-pi-r3__20261018-154357.json
+- bench/verify/usage/verify-pi-pi-pi-r3__20261018-201556.json
+- bench/verify/verify.py: parse_args, run_cell, migrate_csv, main
 - docs/ARCHITECTURE.md
 - docs/FLOWS.md
+- docs/REFERENCE.md
+- docs/USER_GUIDE.md
 - docs/bench-cost.svg
 - docs/bench-flow.svg
 - docs/claude.svg
@@ -482,8 +1862,10 @@ Regenerate: `python .harness/build_map.py` (check: `--check`). Read this before 
 - docs/flows.html
 - docs/harness-flow.svg
 - docs/harness-improvements-2026-10-10.md
+- docs/harness-map.svg
 - docs/harness.css
 - docs/hero.svg
+- docs/log-archive.md
 - docs/mermaid.md
 - docs/mode-claude.svg
 - docs/mode-runner.svg
@@ -526,31 +1908,36 @@ Regenerate: `python .harness/build_map.py` (check: `--check`). Read this before 
 - packages/ufoz-harness/kit/.pi/planner.md
 - packages/ufoz-harness/kit/AGENTS.md
 - packages/ufoz-harness/kit/CLAUDE.md
+- packages/ufoz-harness/kit/docs/REFERENCE.md
+- packages/ufoz-harness/kit/docs/USER_GUIDE.md
 - packages/ufoz-harness/kit/opencode.json
 - packages/ufoz-harness/kit/skills-lock.json
 - packages/ufoz-harness/kit_readme.md
 - packages/ufoz-harness/package.json
 - packages/ufoz-harness/test/install.test.js
 - skills-lock.json
-- tests/test_acceptance.py: test_non_codepage_output_does_not_crash, test_timeout_with_held_grandchild_pipe_returns_fast
+- tests/fake_acp_server.py: send, update, chunk, prompt
+- tests/test_acceptance.py: test_non_codepage_output_does_not_crash, test_bash_used_when_found, test_cmd_fallback_when_no_bash, test_timeout_with_held_grandchild_pipe_returns_fast
+- tests/test_acp_executor.py: env, test_registered, test_ok, test_git_denied, test_hang_times_out, test_quota_text_with_end_turn, test_limit, test_two_runs_reuse_process_and_session, test_rotation_returns_empty_session
 - tests/test_build_map.py: run_map, test_python_symbols_and_syntax_error, test_typescript_and_javascript_export_symbols, test_public_symbol_truncation, test_routes_and_skipped_paths, test_check_status_and_writes_nothing, test_notes_preserved_and_fingerprint_stable, test_repeated_rebuilds_are_byte_identical_with_custom_notes
 - tests/test_check_main.py: test_no_baseline_means_no_complaint, test_untouched_main_tree_is_clean, test_stray_main_tree_write_is_flagged, test_harness_paths_and_worktrees_are_ignored, test_head_move_with_no_file_change_is_flagged, test_check_exits_1_and_names_the_main_tree_change
 - tests/test_claude_executor.py: test_use_agent_follows_the_model_name, test_use_agent_env_override, test_haiku_runs_the_agent, test_sonnet_keeps_the_plain_command, test_env_zero_turns_haiku_off, test_env_one_turns_sonnet_on, test_non_agent_command_is_unchanged, test_agent_prompt_names_the_worktree, test_assistant_event_records_the_context_size, test_assistant_event_without_usage_counts_zero, ...
+- tests/test_cli_subcommands.py: test_each_subcommand_normalizes, test_pending_and_stats_take_no_slug, test_flag_passthrough, test_old_flags_unchanged, test_empty_and_none, test_parser_sees_land_subcommand, test_main_status_without_slug_exits_2, test_help_is_short_by_default, test_help_with_advanced_is_full, test_advanced_backend_is_gated, ...
 - tests/test_envfile.py: test_comments_and_blank_lines_ignored, test_malformed_lines_skipped, test_missing_file_returns_empty, test_load_env_does_not_overwrite_existing
-- tests/test_git_guard.py: test_blocks_git_state_commands, test_blocks_land, test_allows_read_only_and_other_commands, test_hook_exit_codes, test_deny_json_is_the_source, test_git_state_sees_a_commit_that_changes_no_file_hash, test_git_state_none_outside_a_repo, test_land_has_no_terminal_gate, test_writes_must_stay_inside_a_worktree, test_blocks_wrapped_and_nested_git, ...
+- tests/test_git_guard.py: test_blocks_git_state_commands, test_blocks_land, test_blocks_land_subcommand, test_allows_read_only_and_other_commands, test_hook_exit_codes, test_deny_json_is_the_source, test_git_state_sees_a_commit_that_changes_no_file_hash, test_git_state_none_outside_a_repo, test_land_has_no_terminal_gate, test_writes_must_stay_inside_a_worktree, ...
 - tests/test_guards.py: test_runner_owned_covers_runner_artifacts_only, test_marker_counts_counts_occurrences, test_suppression_markers_reports_only_new_occurrences, test_lock_hashes_covers_tasks_and_checks, test_opencode_bootstrap_files_are_runner_owned, test_npm_lockfile_is_runner_owned_but_package_json_is_not
 - tests/test_harness_suite.py: test_parallel_unsupported_for_non_thread_safe_executors, test_llama_unsupported_for_multi_and_parallel, test_window_only_small_is_supported, test_matrix_shape_slugs_and_order_idx, test_build_matrix_never_marks_skipped, test_preflight_executor_true_for_local_executors, test_preflight_llama_false_when_unreachable, test_preflight_ollama_false_when_unreachable, resume_env, test_resume_skips_slug_already_in_results, ...
 - tests/test_land.py: test_land_with_plan_file_committed_on_branch, test_land_two_plans_in_sequence, test_land_conflict_aborts, test_land_refuses_unpassed_task_and_dirty_worktree
-- tests/test_lint.py: make_plan, test_missing_brief_is_an_error, test_acceptance_that_passes_untouched_is_check_invalid, test_red_first_default_off_skips_untouched_check, test_red_first_false_needs_no_reason, test_shared_files_without_dep_warns_but_passes
+- tests/test_lint.py: make_plan, test_missing_brief_is_an_error, test_acceptance_that_passes_untouched_is_check_invalid, test_red_first_default_off_skips_untouched_check, test_red_first_false_needs_no_reason, test_shared_files_without_dep_warns_but_passes, test_posix_negation_after_and_is_an_error_on_windows, test_posix_negation_allowed_when_bash_found
 - tests/test_lint_expect.py: make_plan, test_bare_expect_warns_without_checks, test_expect_with_checks_script_does_not_warn, test_expect_warning_does_not_fail_lint
 - tests/test_lint_red_first.py: make_plan, write_tasks, test_red_first_defaults_on_for_checks_script, test_red_first_false_opts_out, test_no_checks_script_stays_off, test_lint_red_first_proofs_defaulted_task
-- tests/test_llama_executor.py: test_start_writes_provider_and_loads_unloaded_model, test_start_does_not_load_an_already_loaded_model, test_explicit_model_is_used_over_the_served_one, test_ambiguous_models_exit_listing_ids, test_no_models_exit, test_dead_url_exits_with_the_start_command, test_probe_true_and_false, test_stop_removes_the_agent_dir, test_run_forwards_env_to_run_pi
+- tests/test_lint_worktree.py: make_plan, test_red_first_side_effect_stays_in_worktree, test_red_first_timeout_is_warn, test_red_first_main_tree_change_warns
+- tests/test_local_executor.py: test_start_writes_provider_for_the_only_served_model, test_start_writes_provider_and_loads_unloaded_model, test_start_does_not_load_an_already_loaded_model, test_explicit_model_is_used_over_the_served_one, test_ambiguous_models_exit_listing_ids, test_no_models_exit, test_dead_url_exits_with_the_start_command, test_probe_true_and_false, test_stop_removes_the_agent_dir, test_run_forwards_env_to_run_pi, ...
 - tests/test_log_fixes.py: test_shared_files_ordered_through_a_dep_chain_do_not_warn, test_shared_files_without_any_dep_path_still_warn, test_module_shadowing_a_harness_package_warns, test_lint_outside_a_plans_dir_does_not_write_metrics, test_markers_inside_string_literals_are_not_suppressions, test_a_stray_quote_cannot_hide_a_real_suppression, test_relock_only_writes_the_lock_and_runs_nothing, test_worktree_can_exclude_paths_and_drop_main_history
-- tests/test_ollama_executor.py: test_start_writes_provider_for_the_only_served_model, test_explicit_model_is_used_over_the_served_one, test_ambiguous_models_exit_listing_ids, test_no_models_exit, test_dead_url_exits_with_the_start_command, test_probe_true_and_false, test_stop_removes_the_agent_dir, test_run_forwards_env_to_run_pi
-- tests/test_opencode_executor.py: quiet_executor, test_idle_watchdog_aborts_a_silent_session, test_saw_event_is_set_for_matching_events
+- tests/test_opencode_executor.py: quiet_executor, test_opencode_agent_backend_is_registered, test_agent_backend_injects_agent_into_config_and_session, test_run_passes_executor_rules_by_default, test_basic_auth_uses_opencode_user, test_new_session_uses_v2_model_shape, test_idle_watchdog_aborts_a_silent_session, test_saw_event_is_set_for_matching_events, test_usage_and_completion_events
 - tests/test_pi_executor.py: test_run_pi_returns_exit_timeout_when_the_command_never_exits
 - tests/test_prepare.py: test_prepare_creates_worktree_and_is_idempotent, test_removed_flags_rejected_and_backend_specs_parse
-- tests/test_procs.py: test_job_kills_detached_grandchild
+- tests/test_procs.py: test_job_kills_detached_grandchild, test_lock_stale_dead_pid_and_live_pid
 - tests/test_scope.py: test_in_scope_exact_and_directory_entries, test_overlaps_is_prefix_aware, test_lint_accepts_a_narrow_directory_entry, test_lint_rejects_broad_directory_entries, test_lint_directory_without_trailing_slash_is_an_error, test_written_paths_reads_every_executor_log_format, test_attribute_splits_own_strays_from_unattributed, test_lint_rejects_a_directory_holding_many_tracked_files
 - tests/test_skills.py: test_one_dir_under_three_names_yields_one_skill_arg
 - tests/test_staged.py: test_parse_score_counts_stage_only, test_transcript_usage_window_dedup_cache_and_context, test_transcript_usage_dedup_and_unknown_price, test_csv_line_uses_columns_and_replaces_commas, test_claude_call_returns_error_note, test_score_returns_crash_note

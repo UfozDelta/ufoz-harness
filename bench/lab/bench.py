@@ -410,8 +410,8 @@ def run_planner_arm(task, variant, rep):
     lint = subprocess.run([sys.executable, ".harness/run_plan.py", "bench-plan", "--lint"], cwd=wt,
                           capture_output=True, text=True, timeout=600)
     t1 = time.time()
-    ex = subprocess.run([sys.executable, ".harness/run_plan.py", "bench-plan", "--executor", "pi",
-                         "--no-worktree", "--no-window"], cwd=wt,
+    ex = subprocess.run([sys.executable, ".harness/run_plan.py", "bench-plan", "--advanced",
+                         "--executor", "pi", "--no-worktree", "--no-window"], cwd=wt,
                         capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=10800)
     exec_s = time.time() - t1
     (wt / "runner_out.txt").write_text(ex.stdout + ex.stderr, encoding="utf-8")
@@ -655,7 +655,7 @@ def run_arm(task, arm, rep):
         if data.get("is_error"):
             row["note"] += "build session error; "
     else:
-        r = subprocess.run([sys.executable, ".harness/run_plan.py", "bench-plan",
+        r = subprocess.run([sys.executable, ".harness/run_plan.py", "bench-plan", "--advanced",
                             "--executor", "pi", "--no-worktree", "--no-window", *flags], cwd=wt,
                            capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=10800)
         (wt / "runner_out.txt").write_text(r.stdout + r.stderr, encoding="utf-8")

@@ -4,7 +4,7 @@
 
 ![executor cost](https://img.shields.io/badge/executor-~%240.01-1f7a45)
 ![main session](https://img.shields.io/badge/main%20session-Claude%20%7C%20pi%20%7C%20opencode-1f6f5c)
-![executors](https://img.shields.io/badge/executors-5-5d6864)
+![executors](https://img.shields.io/badge/executors-4-5d6864)
 ![python](https://img.shields.io/badge/python-3%20stdlib%20only-5d6864)
 
 [Why](#why) · [Quick start](#quick-start) · [Run modes](#run-modes) · [Commands](#commands) · [Docs](#docs)
@@ -104,13 +104,17 @@ offline) and `agent:haiku` (the Claude mode above). Details in
 | `run_plan.py land <slug>` | merge a finished worktree into your tree. Your command, never the agent's |
 | `run_plan.py relock-only <slug>` | re-record check hashes after you edited a check |
 | `run_plan.py pending` / `stats` | unlanded worktrees / cost and time totals |
-| `--only T2`, `--review`, `--parallel N`, `--no-worktree`, `--no-window` | common modifiers |
+| `--only T2`, `--timeout N` | common modifiers |
 
-The old `--land`, `--lint`, `--status` forms still work. Every flag is in
-[Runner flags](docs/REFERENCE.md#runner-flags). A run needs a clean git tree.
+Backends in the short surface: `pi`, `opencode`, `opencode-agent`, `agy`, `claude`, `agent:haiku`.
+`--help` shows only these; add `--advanced` for local backends, `--parallel`, `--review`,
+`--session`, `--fresh` and the worktree/window/lock controls. Nothing is removed — the full
+flag list is still in [Runner flags](docs/REFERENCE.md#runner-flags). The old `--land`, `--lint`,
+`--status` forms still work. A run needs a clean git tree.
 
 ## Docs
 
+- [docs/USER_GUIDE.md](docs/USER_GUIDE.md): plug-and-play install, backends, first run, troubleshooting.
 - [docs/REFERENCE.md](docs/REFERENCE.md): all flags, worktrees and `land`, configuration,
   benchmarks, guardrails, file map, per-session diagrams.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): runner internals: guard order, retry and repair,

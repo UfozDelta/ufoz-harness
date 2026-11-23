@@ -696,7 +696,7 @@ def _plan_args(cell, wt, parallel=0, isolated=False):
     spec = cell["executor"]
     if model := (cell.get("model") or os.environ.get("HARNESS_EXECUTOR_MODEL")):
         spec += f":{model}"
-    args = [sys.executable, ".harness/run_plan.py", cell["slug"], "--executor", spec]
+    args = [sys.executable, ".harness/run_plan.py", cell["slug"], "--advanced", "--executor", spec]
     if not isolated:
         args.append("--no-worktree")
     if cell["mode"] != "window":

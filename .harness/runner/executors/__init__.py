@@ -4,12 +4,14 @@ from .acp import AcpExecutor
 from .base import ExecResult, Executor
 from .claude import ClaudeExecutor
 from .local import LlamaExecutor, LocalExecutor, OllamaExecutor
-from .opencode import OpenCodeExecutor
+from .opencode import OpenCodeAgentExecutor, OpenCodeExecutor
 from .pi import PiExecutor
 
 REGISTRY = {"pi": PiExecutor, "claude": ClaudeExecutor,
-            "opencode": OpenCodeExecutor, "local": LocalExecutor,
-            "llama": LlamaExecutor, "ollama": OllamaExecutor, "acp": AcpExecutor}
+            "opencode": OpenCodeExecutor, "opencode-agent": OpenCodeAgentExecutor,
+            "local": LocalExecutor,
+            "llama": LlamaExecutor, "ollama": OllamaExecutor, "acp": AcpExecutor,
+            "agy": AcpExecutor}
 
 
 def get(name, **opts) -> Executor:

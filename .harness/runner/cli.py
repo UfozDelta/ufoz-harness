@@ -1,4 +1,4 @@
-"""Command line: 18 flags, one of several executors behind them (`--executor backend:model`)."""
+"""Command line: common flags by default; `--advanced` reveals the full flag set and every backend."""
 import argparse
 import os
 import sys
@@ -18,6 +18,27 @@ from .task_runner import State, TaskRunner
 _ACTIVE_RUN_LOCK = None
 
 SUBCOMMANDS = frozenset({"land", "status", "lint", "relock-only", "pending", "stats"})
+
+# The short surface: four backends plus the two subagent modes. Everything else still works,
+# but needs --advanced. Advanced flags/backends are hidden from the default --help.
+BASIC_BACKENDS = frozenset({"pi", "opencode", "opencode-agent", "agy", "claude", "agent"})
+ADVANCED_FLAGS = frozenset({"--parallel", "--review", "--fresh", "--session",
+                            "--no-worktree", "--no-window"})
+SHORT_HELP = """Run a plan: python .harness/run_plan.py <slug> [--executor BACKEND[:MODEL]]
+
+Typical session:
+  python .harness/run_plan.py my-task --plan SPEC.md --planner opencode
+  python .harness/run_plan.py lint my-task
+  python .harness/run_plan.py my-task --executor agy
+  python .harness/run_plan.py status my-task        # then: land my-task
+
+Backends: pi, opencode, opencode-agent (the .opencode/agent/executor.md subagent),
+          agy (ACP), claude, agent:haiku (main-session subagent).
+Common:   --executor, --model via BACKEND:MODEL, --only T1, --timeout SECONDS.
+Commands: land <slug>, status <slug>, lint <slug>, pending, stats.
+Planning: --plan SPEC.md --planner pi|opencode|claude.
+Add --advanced for local backends, worktrees/window controls, parallel, review, sessions,
+locks, fresh sessions and the full flag list. Old --flag forms still work."""
 
 
 def normalize_argv(argv):
@@ -87,8 +108,8 @@ def build_parser():
     ap.add_argument("--parallel", type=int, default=1,
                      help="Run up to N tasks at once (deps passed, no shared files).")
     ap.add_argument("--executor", default="agent:haiku", metavar="BACKEND[:MODEL]",
-                    help="Who writes the code, optionally with a model (local:qwen3). Default agent:haiku. Backends: pi, "
-                         "claude (`claude -p`), opencode (its HTTP server), local (pi "
+                    help="Who writes the code: pi, opencode, opencode-agent, agy, claude, agent:haiku. Default agent:haiku. More with --advanced. "
+                         "claude (`claude -p`), opencode (its HTTP server), opencode-agent (the .opencode/agent/executor.md subagent), local (pi "
                          "driving a local llama.cpp router or Ollama server: "
                          "HARNESS_LLAMA_URL/HARNESS_LLAMA_MODEL, HARNESS_OLLAMA_URL/HARNESS_OLLAMA_MODEL; "
                          "llama/ollama are aliases), "
@@ -141,13 +162,26 @@ def relock_only(slug):
 
 def main(argv=None):
     global _ACTIVE_RUN_LOCK
+    raw = list(sys.argv[1:] if argv is None else argv)
+    advanced = "--advanced" in raw
+    if advanced:
+        raw.remove("--advanced")
+    if not advanced and ("--help" in raw or "-h" in raw):
+        print(SHORT_HELP)
+        return 0
     ap = build_parser()
-    if argv is None:
-        argv = normalize_argv(sys.argv[1:])
-    else:
-        argv = normalize_argv(argv)
+    if advanced and not raw:
+        ap.print_help()
+        return 0
+    if not advanced:
+        gated = ADVANCED_FLAGS & set(raw)
+        if gated:
+            raise SystemExit(f"{', '.join(sorted(gated))} are advanced; add --advanced to use them")
+    argv = normalize_argv(raw)
     args = ap.parse_args(argv)
     args.executor, args.executor_model = parse_backend(args.executor, (*REGISTRY, "agent"))
+    if not advanced and args.executor not in BASIC_BACKENDS:
+        raise SystemExit(f"backend {args.executor!r} is advanced; add --advanced to use it")
     args.planner, args.planner_model = parse_backend(
         args.planner, ("pi", "opencode", "claude"))
     args.planner_model = args.planner_model or os.environ.get("HARNESS_PLANNER_MODEL")
@@ -183,6 +217,21 @@ def _agent(args):
     return check.check(args.slug, str(wt))
 
 
+def _known_plans():
+    root = Path(PLANS_ROOT)
+    if not root.is_dir():
+        return []
+    return sorted(p.name for p in root.iterdir() if p.is_dir() and (p / "tasks.json").is_file())
+
+
+def _plan_hint():
+    plans = _known_plans()
+    if not plans:
+        return ("No plans yet. Write .harness/plans/<slug>/plan.md + tasks.json, "
+                "or: python .harness/run_plan.py <slug> --plan SPEC.md --planner opencode")
+    return "Available plans: " + ", ".join(plans[:12]) + (" ..." if len(plans) > 12 else "")
+
+
 def _info(ap, args, metrics):
     """Commands that print, lock or grade and never run a task. Returns an exit code, or None
     when the run goes on."""
@@ -192,7 +241,7 @@ def _info(ap, args, metrics):
     if args.pending:
         return pending.pending()
     if not args.slug:
-        ap.error("slug is required")
+        ap.error(f"slug is required. {_plan_hint()}\nRun: python .harness/run_plan.py <slug>")
     if args.land:
         return land.land(args.slug)
     if args.relock_only:
@@ -293,6 +342,10 @@ def _run(ap, args):
     # cannot take concurrent turns must never start half a parallel run.
     if args.parallel > 1 and args.executor != "agent" and not REGISTRY[args.executor].thread_safe:
         print(f"--executor {args.executor} does not support --parallel > 1 (single shared session)")
+        return 1
+    if not (Path(PLANS_ROOT) / args.slug / "tasks.json").is_file():
+        print(f"no plan for {args.slug!r}: expected .harness/plans/{args.slug}/tasks.json\n"
+              f"{_plan_hint()}", file=sys.stderr)
         return 1
     _enter_worktree(args)
     plan = Plan(args.slug, PLANS_ROOT)

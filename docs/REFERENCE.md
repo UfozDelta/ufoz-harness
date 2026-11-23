@@ -139,7 +139,7 @@ Subcommands come first: `land`, `status`, `lint` and `relock-only` take a slug; 
 | `status <slug>` (alias `--status`) | task states, the first failure's tail and the next command; runs nothing |
 | `pending` (alias `--pending`) | list worktrees not landed yet; runs nothing |
 | `--no-window` | a real run opens a shared Windows Terminal window with a live tab (Windows only, on by default; this or `HARNESS_WINDOW=0` opts out) |
-| `--executor BACKEND[:MODEL]` | which executor writes the code, with an optional model: pi, opencode, claude, local, or `agent:haiku` (the `@claude-executor` agent; run twice, see Claude mode). Default `agent:haiku`; see [Executors](#executors) and [Requirements](#requirements) |
+| `--executor BACKEND[:MODEL]` | which executor writes the code, with an optional model: pi, opencode, opencode-agent, agy, claude, local, or `agent:haiku` (the `@claude-executor` agent; run twice, see Claude mode). Default `agent:haiku`; see [Executors](#executors) and [Requirements](#requirements) |
 | `stats` (alias `--stats`) | cost and time totals (see [Test and measure](#test-and-measure)) |
 | `--timeout S` | per-task executor timeout, default 900 |
 | `--fresh` | a new executor session per task instead of one warm session for the plan |
@@ -286,8 +286,9 @@ project (committed seed, kit installed, plan at the root), run and landed like a
 then scored on hidden tests, the seed's own tests and a tamper diff. `--plan-source planner` has
 `@planner` write the plan instead of using the fixture's; `--legacy` keeps the old lab-worktree path.
 
-- `python .harness/selftest.py`: checks python, git, pi and the executor model, then runs a
-  one-task smoke plan in a throwaway temp repo. $0; never touches this project.
+- `python .harness/selftest.py`: checks python, git and pytest, probes backends in order
+  (opencode, agy, claude, pi), then runs a one-task smoke plan with the first one that
+  answers, in a throwaway temp repo. $0; never touches this project.
 - `python .harness/selftest.py --bench`: fair A/B. `@planner` plans once, then the same plan runs
   with the pi executor and with a Claude (Sonnet) executor, both with `--review`; only who writes
   the code differs. Rows go to `.harness/bench.csv`. About $0.50 per run.

@@ -1,15 +1,14 @@
 # harness
 
-A plan/execute harness for Claude Code. Claude plans and reviews; one of five
-executors writes the code; a Python runner checks every task with shell commands,
-so no model decides whether work passed. The main session never writes code for
-delegable work, which keeps its context small and the bill low.
+A plan/execute harness for Claude Code, pi and opencode. The main session plans and
+reviews; an executor writes the code; a Python runner checks every task with shell
+commands, so no model decides whether work passed.
 
-Executors: `pi` (default, Bunny `opencode/space-bunny-free`, one warm session per
-plan, $0), `opencode` (warm `opencode serve`, also free on Bunny), `claude` (bills
-you; for comparisons), `llama` (pi against a local `llama-server` you start), and
-`ollama` (pi against a local Ollama server you start). Pick one with `--executor <name>`;
-the others are optional.
+Full guide: `docs/USER_GUIDE.md` (install, backends, first run, troubleshooting).
+
+Four supported backends: `pi`, `opencode` (plus `opencode-agent`, which runs tasks via
+`.opencode/agent/executor.md`), `agy` (the ACP backend), and `claude` (plus `agent:haiku`).
+`llama`/`ollama` remain as optional local aliases. Pick one with `--executor <name>`.
 
 ## How it works
 
@@ -84,15 +83,15 @@ python .harness/run_plan.py land <slug>  (merges the worktree branch with --ff-o
 | `--only T2` | run one task |
 | `--review` | cheap Sonnet review pass after a fresh full run → `REVIEW.md` |
 | `relock-only <slug>` (alias `--relock-only`) | re-record the check hashes after you edited a check; runs nothing |
-| `--executor pi\|opencode\|claude\|llama\|ollama` | which executor writes the code (default agent:haiku) |
+| `--executor pi\|opencode\|opencode-agent\|agy\|claude\|llama\|ollama` | which executor writes the code (default agent:haiku) |
 | `stats` (alias `--stats`) | cost and time totals (see below) |
 | `--timeout S` | per-task executor timeout, default 900 |
 
 ## Test and measure
 
-- `python .harness/selftest.py`: checks python, git, pi and the executor model,
-  then runs a one-task smoke plan in a throwaway temp repo. $0; never touches this
-  project.
+- `python .harness/selftest.py`: checks python, git and pytest, probes backends in
+  order (opencode, agy, claude, pi), then runs a one-task smoke plan with the first
+  one that answers, in a throwaway temp repo. $0; never touches this project.
 - `python .harness/selftest.py --bench`: fair A/B comparison. `@planner` plans once,
   then the same plan runs with the pi executor and with a Claude (Sonnet)
   executor, both with `--review`. Only who writes the code differs. Rows go to
@@ -137,7 +136,7 @@ AGENTS.md                    executor rules (~10 lines on purpose; add a line on
 .pi/planner.md               same contract as a pi system prompt
 .claude/agents/reviewer.md   post-run checklist reviewer (sonnet), used by --review
 .claude/skills/              caveman, adhd, animation/design skills
-.pi/executor.md               pi executor (`opencode/space-bunny-free`, free)
+.pi/executor.md               pi executor (`opencode/deepseek-v4.1-flash`, free)
 .pi/deny.json                 pi deny list
 .pi/extensions/deny-list.ts   pi deny-list extension
 .pi/extensions/deny-match.ts  pi deny matcher
@@ -157,5 +156,5 @@ AGENTS.md                    executor rules (~10 lines on purpose; add a line on
 
 - Claude Code, Python 3 (stdlib only), git.
 - pi installed with its `~/.pi/agent/bin/pi-launcher.js` (or `pi` on PATH), using the free
-  `opencode/space-bunny-free` model. Override per run with `HARNESS_MODEL=provider/model`.
+  `opencode/deepseek-v4.1-flash` model. Override per run with `HARNESS_MODEL=provider/model`.
 - Optional, only for the executor you pick: opencode on PATH, the claude CLI, llama.cpp plus a `llama-server` you start, or Ollama plus an `ollama serve` you start.

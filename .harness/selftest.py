@@ -95,19 +95,43 @@ def doctor():
         import pytest  # noqa: F401  (the unit-test step below needs it)
     except ImportError:
         problems.append("pytest not importable (pip install pytest)")
-    launcher = Path(os.environ.get("HARNESS_PI", str(Path.home() / ".pi" / "agent" / "bin" / "pi-launcher.js")))
-    if not launcher.exists():
-        problems.append(f"pi not found: {launcher}")
     for f in COPY:
         if not (ROOT / f).exists():
             problems.append(f"missing {f}")
-    if not problems:
-        model = os.environ.get("HARNESS_MODEL", "opencode/muse-spark-1.3")
-        code, out = sh(["node", str(launcher), "--list-models", "opencode"], ROOT, timeout=90)
-        models = {f"{fields[0]}/{fields[1]}" for line in out.splitlines() if len(fields := line.split()) > 1}
-        if code != 0 or model not in models:
-            problems.append(f"executor model {model} not listed by `pi --list-models opencode`")
     return problems
+
+
+DEFAULT_MODEL = "opencode/deepseek-v4.1-flash"
+
+
+def _binary_ready(name):
+    if name == "opencode":
+        return shutil.which("opencode") is not None
+    if name == "agy":
+        return (shutil.which("agy") is not None
+                or (Path(os.environ.get("LOCALAPPDATA", "")) / "agy/bin/agy.exe").exists())
+    return shutil.which(name) is not None
+
+
+def pick_arm():
+    """First backend that answers a tiny probe. pi is last: its free tier often runs out."""
+    from runner.executors import get
+    model = os.environ.get("HARNESS_MODEL") or DEFAULT_MODEL  # .env.example documents this
+    candidates = [("opencode", model), ("agy", None), ("claude", None), ("pi", model)]
+    for name, model in candidates:
+        if not _binary_ready(name):
+            continue
+        try:
+            ex = get(name, **({"model": model} if model else {}))
+            ok = bool(ex.probe())
+            stop = getattr(ex, "stop", None)
+            if stop:
+                stop()
+        except Exception:
+            ok = False
+        if ok:
+            return name, model
+    return None
 
 
 def scratch_repo(name):
@@ -158,7 +182,7 @@ def make_plan():
     return (plans[0].parent if plans else None), round(cost, 4), round(time.time() - t0, 1), out[-300:]
 
 
-def run_arm(executor, plan_src=None, review=False):
+def run_arm(executor, plan_src=None, review=False, model=None):
     """Run the smoke plan (planner-made if plan_src, else the fixed one) with one executor."""
     d = scratch_repo(executor)
     copy_into(d, COPY)
@@ -171,7 +195,8 @@ def run_arm(executor, plan_src=None, review=False):
     else:
         write_fixed_plan(d)
     t0 = time.time()
-    cmd = [sys.executable, ".harness/run_plan.py", slug, "--executor", executor,
+    backend = f"{executor}:{model}" if model else executor
+    cmd = [sys.executable, ".harness/run_plan.py", slug, "--advanced", "--executor", backend,
            "--no-worktree", "--no-window"] + (["--review"] if review else [])
     code, out = sh(cmd, d, timeout=1800)
     tok, review_cost = {}, 0.0
@@ -218,7 +243,11 @@ def main():
         sys.exit("--bench needs the `claude` CLI on PATH")
 
     if not args.bench:
-        results = [run_arm("pi")]
+        arm = pick_arm()
+        if arm is None:
+            sys.exit("no backend answered a probe (tried opencode, agy, claude, pi)")
+        print(f"selftest backend: {arm[0]}" + (f" / {arm[1]}" if arm[1] else ""))
+        results = [run_arm(*arm)]
     else:
         plan, plan_cost, plan_s, plan_out = make_plan()
         if plan is None:

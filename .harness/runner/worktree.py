@@ -179,7 +179,8 @@ def _require_clean_tree(slug=None):
     if dirty:
         sys.exit("worktree: the tree has uncommitted changes and a plan worktree starts at "
                  f"HEAD:\n  {chr(10).join('  ' + p for p in dirty)}\n"
-                 "commit or stash them, then rerun")
+                 "fix: commit them (`git add -A && git commit -m wip`) or stash them "
+                 "(`git stash`), then rerun")
 
 
 def _prune_stale(target, slug):

@@ -1,7 +1,7 @@
 ---
 description: Implements exactly one task brief from a plan. Never changes git state.
 mode: primary
-model: opencode/space-bunny-free
+model: opencode/deepseek-v4.1-flash
 temperature: 0.1
 permission:
   edit: allow

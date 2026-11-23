@@ -23,7 +23,7 @@ FILES = ["CLAUDE.md", "AGENTS.md", "opencode.json",
          "skills-lock.json",
          ".harness/run_plan.py", ".harness/selftest.py", ".harness/build_map.py",
          ".harness/envfile.py", ".harness/.env.example", ".harness/MAIN.md",
-         ".harness/CHECK_PATTERNS.md"]
+         ".harness/CHECK_PATTERNS.md", "docs/USER_GUIDE.md", "docs/REFERENCE.md"]
 README_SRC = Path("packages/ufoz-harness/kit_readme.md")
 SKILL_DIRS = [Path(".claude/skills"), Path(".agents/skills")]
 IGNORE = shutil.ignore_patterns("__pycache__", "*.test.mjs")
