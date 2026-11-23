@@ -28,7 +28,7 @@ really done.
 ## Plan -> execute loop
 
 **Roles.** You (the main session) decide, review, and accept. The planner backend writes the plan; the
-executor backend (`opencode/space-bunny-free`, free, effort `medium`) writes the code, driven by
+executor backend (`opencode/deepseek-v4.1-flash`, free, effort `medium`) writes the code, driven by
 `.harness/run_plan.py`; `--executor opencode` a warm `opencode serve`, `--executor llama` a local
 llama.cpp router driven by pi (`HARNESS_LLAMA_MODEL` picks the model), `--executor ollama` a local
 Ollama server driven by pi (`HARNESS_OLLAMA_MODEL` picks the model), `--executor claude`
@@ -63,7 +63,7 @@ paths and refuses to run.
    yourself before running `--plan`), then run
    `python .harness/run_plan.py <slug> --plan <spec.md>`. It writes `.harness/plans/<slug>/plan.md`,
    `tasks.json` and lints them; the planner backend comes from `HARNESS_PLANNER` (default `pi`) and the
-   model from `HARNESS_PLANNER_MODEL` (default `opencode/space-bunny-free`). Show the user the plan
+   model from `HARNESS_PLANNER_MODEL` (default `opencode/muse-spark-1.3`). Show the user the plan
    summary and the plan's `Unverified:` list, and ASK IN CHAT before executing anything.
 3. **Approve.** Run `python .harness/run_plan.py lint <slug>`; fix errors. Do not execute before the
    user says go.
