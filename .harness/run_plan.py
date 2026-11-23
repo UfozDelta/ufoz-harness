@@ -1,4 +1,4 @@
-"""Run a plan's tasks through the pi executor agent (the default).
+"""Run a plan's tasks through a configurable executor (defaults to agent:haiku).
 
 Usage: python .harness/run_plan.py <slug> [--only T2] [--timeout 900] [--review [claude[:MODEL]]]
                                              [--lint] [--executor BACKEND[:MODEL]]
@@ -22,7 +22,7 @@ A task's brief is items/<id>.md ("brief" key) or, when "brief" is absent, the
 
 Guards (no model calls): tasks.json + checks/*.py are hashed into plan.lock.json on
 first run and must not change; each acceptance must FAIL before the executor runs
-(red-first; off by default, opt in per task with "red_first": true); any touched file not in the
+(red-first; on by default for checks/ scripts, off for lean smoke checks; opt in per task with "red_first": true); any touched file not in the
 task's "files" fails the task (content hashes, so already-dirty files count too).
 A plain acceptance failure reruns the executor with items/<id>.feedback.md, then
 optionally repairs it with the failing task's and earlier tasks' files in scope.
