@@ -173,7 +173,7 @@ to ~16x more and took ~2x longer, and with the question tool allowed a session h
 is ambiguous), while opencode's default prompt got 37/37.
 
 **`--executor llama`**: pi, unchanged, pointed at a local llama.cpp `llama-server` in router
-mode (`llama.py`, a `PiExecutor` subclass). The server is user-started; `start()` only
+mode (`local.py`, a `PiExecutor` subclass). The server is user-started; `start()` only
 attaches: `GET /models` (unreachable -> exit with the start command), picks the model
 (`--executor llama:<model>`, else `HARNESS_LLAMA_MODEL`, else the only one listed; several -> exit
 listing ids), `POST /models/load` unless its `status.value` is `loaded`/`sleeping` (the router
@@ -183,7 +183,7 @@ a `models.json` with one custom provider `llamacpp` (`openai-completions` on `<u
 `PI_CODING_AGENT_DIR` pointing there (`run_pi(..., env=)`), so the model is `llamacpp/<id>`
 and `~/.pi/agent` is never read or written. `probe()` is `GET /health`; `stop()` removes the dir.
 
-**`--executor ollama`**: pi, unchanged, pointed at a user-started Ollama server (`ollama.py`, a
+**`--executor ollama`**: pi, unchanged, pointed at a user-started Ollama server (`local.py`, a
 `PiExecutor` subclass). `start()` attaches: `GET /api/tags` (unreachable -> exit with the start
 command), picks the model (`--executor ollama:<model>`, else `HARNESS_OLLAMA_MODEL`, else the only
 one listed; several -> exit listing ids). There is no load step: Ollama loads a model on first use.
@@ -225,10 +225,10 @@ Who writes the code is pluggable: `executors/base.py` defines `ExecResult` and t
 template — `probe`, `wait_for_quota`, `start`/`stop` via the context manager, class attrs
 `name`/`has_sessions`/`thread_safe`). `procs.zero_usage()` is the shared zero-token/zero-cost
 usage dict every executor returns on a hard failure.
-`executors/__init__.py` holds `REGISTRY = {pi, claude, opencode, llama, ollama}` and `get(name, **opts)`;
-`pi.py`, `claude.py`, `opencode.py`, `llama.py` and `ollama.py` implement it
-(opencode = one server driven over HTTP+SSE, `.pi/executor.md` travels as the
-prompt's `system` field, and the throwaway `XDG_CONFIG_HOME` config is derived from the
+`executors/__init__.py` holds `REGISTRY = {pi, claude, opencode, opencode-agent, local, llama, ollama, acp, agy}` and `get(name, **opts)`;
+`pi.py`, `claude.py`, `opencode.py` (including `opencode-agent`), `local.py` (`llama`/`ollama` aliases) and `acp.py` (`agy` alias) implement it
+(opencode v2 = one server driven over HTTP+SSE, rules are prepended to prompt text rather than
+a `system` field, and the throwaway `XDG_CONFIG_HOME` config is derived from the
 patterns in `.pi/deny.json`). Core modules only import `executors.get`, never a backend module.
 
 **The claude executor** (`--executor claude`) runs `claude -p` per task with the same brief
@@ -359,9 +359,11 @@ All of them can also be set in `.harness/.env` (template: `.harness/.env.example
   `--session <id>` from an earlier run cannot resume, because each run gets a fresh
   `PI_CODING_AGENT_DIR`.
 
-## 8. Harness rules (moved from HARNESS.md)
+## 8. Harness rules (historical snapshot of old HARNESS.md)
 
-Detail moved out of HARNESS.md so that file stays ~400 words (loop + failures). Rule meaning is unchanged: every guard/rule that changes behavior stays in HARNESS.md in short form. This section keeps the full original text of the removed detail (roles/executors, raw pi call, verify/health/bench notes, haiku detail, guard list), copied verbatim from HARNESS.md before it was trimmed.
+> Historical snapshot, not the live contract. Read `.harness/HARNESS.md` for current rules.
+
+Detail moved out of HARNESS.md so that file stays ~400 words (loop + failures). This section keeps the full original text of the old HARNESS.md (roles/executors, raw pi call, verify/health/bench notes, haiku detail, guard list), copied verbatim at the time of the move; model names and defaults inside may be superseded.
 
 ### 8.1 Full text (verbatim copy of HARNESS.md at time of move)
 
