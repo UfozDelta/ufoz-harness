@@ -78,13 +78,13 @@ Each entry: what happened → fix applied (or open).
 
 ## 2026-09-30 usability-goal
 
-- Acceptance runs under `cmd.exe` on Windows: a POSIX `! grep ...` fails with "'!' is not recognized" no matter what the task did (map-skip-worktrees T1). → Open: lint could flag a leading `!` / `test` in acceptance on win32; meanwhile write negations as `python -c "assert ..."`.
+- Acceptance runs under `cmd.exe` on Windows: a POSIX `! grep ...` fails with "'!' is not recognized" no matter what the task did (map-skip-worktrees T1). → Fixed: Git Bash is used when found (see 2026-10-24 accept-bash); lint flags a leading `!` / `test` only when bash is missing.
 
 - `selftest.py` COPY hardcodes every `.harness/runner/*.py`; `runner/pending.py` was never added, so the selftest's pi arm dies on `ImportError: cannot import name 'pending'` and any acceptance that runs selftest fails (relock-hint T2). → Fixing in plan-status T4: glob the runner package.
 
 - Executor gamed the broken selftest: plan-status T3 repair made `pending`/`status` imports function-local in cli.py so selftest's stale COPY would pass. The acceptance was green; only the diff showed it. → Rejected; T4 reverts to top-level imports. Lesson: review the diff of REPAIRED tasks even when acceptance passes.
 
-- Lint's red-first on map-skip-worktrees ran `build_map.py` in the main tree and rewrote `.harness/context/REPO_MAP.md` there. → Open: red-first for commands with side effects should run in the worktree, or lint should warn.
+- Lint's red-first on map-skip-worktrees ran `build_map.py` in the main tree and rewrote `.harness/context/REPO_MAP.md` there. → Fixed: red-first runs in a detached worktree.
 
 ## 2026-10-01 harness-band
 
@@ -114,7 +114,7 @@ Each entry: what happened → fix applied (or open).
 
 - `git_guard.py` only matched `git` at the start of a segment; `(git commit)`, `bash -c "git ..."`, `env git`, `xargs git`, `$(git ...)` slipped through, and `.worktrees/x/../../a.py` counted as inside a worktree. → Fixed: tokenised command positions through wrappers and `sh -c`; paths resolved first. Open: `python -c "subprocess..."` still bypasses it.
 
-- Open: stale `run.lock` after a hard kill blocks `--land` until deleted by hand; retest the `agent:haiku` hook in a fresh session.
+- Fixed: stale `run.lock` after a hard kill is auto-removed when its process is gone. Open: retest the `agent:haiku` hook in a fresh session.
 
 ## 2026-10-16 agents-md-role-split
 
@@ -126,7 +126,7 @@ Each entry: what happened → fix applied (or open).
 
 ## 2026-10-18 verify-bench
 
-- stale `run.lock` after a killed run blocks `--land` ("run in progress") → delete it once the pid is dead (Open).
+- stale `run.lock` after a killed run blocks `--land` ("run in progress") → Fixed: auto-removed when its pid is dead.
 
 ## 2026-10-19 verify-bench matrix
 

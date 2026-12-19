@@ -1,6 +1,6 @@
 # ACP executor (Antigravity `agy acp`)
 
-Design record. Executable plan: `.harness/plans/acp-executor/plan.md`.
+Design record. The acp-executor plan was executed and its records removed.
 
 Goal: `--executor acp[:model]` runs tasks through one warm `agy acp` process (JSON-RPC 2.0, line-delimited stdio) inside the plan's worktree. Models seen on this account: `gemini-3.8-flash-{high,medium,low}`, `claude-sonnet-4-6`, `claude-opus-4-6-thinking`, `gpt-oss-120b-medium`.
 
