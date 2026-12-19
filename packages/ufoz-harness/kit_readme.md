@@ -6,9 +6,10 @@ commands, so no model decides whether work passed.
 
 Full guide: `docs/USER_GUIDE.md` (install, backends, first run, troubleshooting).
 
-Four supported backends: `pi`, `opencode` (plus `opencode-agent`, which runs tasks via
-`.opencode/agent/executor.md`), `agy` (the ACP backend), and `claude` (plus `agent:haiku`).
-`llama`/`ollama` remain as optional local aliases. Pick one with `--executor <name>`.
+Four backends (`pi`, `opencode`, `agy`, `claude`) plus two subagent modes
+(`opencode-agent`, which runs tasks via `.opencode/agent/executor.md`, and `agent:haiku`,
+the main-session `@claude-executor` subagent). `local` (`llama`/`ollama` aliases) remains
+behind `--advanced`. Pick one with `--executor <name>`.
 
 ## How it works
 
@@ -48,7 +49,8 @@ python .harness/run_plan.py land <slug>  (merges the worktree branch with --ff-o
    bullets, TEST command) plus a short `tasks.json`. Rules every plan follows:
    - Build tasks write no tests. Acceptance is a one-line smoke command that proves the
      task landed (`python -c "..."`, `node -e "..."`, `npx tsc --noEmit`). Red-first is
-     opt-in, not on by default; a task that needs it sets `"red_first": true`.
+     on by default only for acceptance commands that call `checks/<name>.py`; lean smoke
+     checks skip it unless a task sets `"red_first": true`.
    - The last task writes one spec test file covering every MUST and runs it with the
      build. Its file doesn't exist yet, so set `"red_first": true` for it.
    - `files` lists every file the task may touch, including generated ones.
@@ -117,7 +119,7 @@ overrides the executor model, `HARNESS_PI` the path to pi, `HARNESS_LLAMA_URL` t
 ## Guardrails
 
 - The executor (`.pi/executor.md` with the `.pi/deny.json` deny list) is denied git state commands and runs
-  with the rules in `AGENTS.md`: only the brief's files, never `.harness/`, finish
+  with the rules in `.pi/executor.md`: only the brief's files, never `.harness/`, finish
   with `DONE:` or `BLOCKED:`.
 - The runner fails any task that moves git HEAD or the branch. `@claude-executor` is guarded by
   `.harness/hooks/git_guard.py`. `--land` is blocked for agents by that hook and the `.pi/deny.json` deny list; the main session lands itself. No `.claude/settings.json`
@@ -128,7 +130,7 @@ overrides the executor model, `HARNESS_PI` the path to pi, `HARNESS_LLAMA_URL` t
 
 ```
 CLAUDE.md                    main-session rules and the plan → execute loop
-AGENTS.md                    executor rules (~10 lines on purpose; add a line only when a failure earns it)
+AGENTS.md                    main-session rules (pi / opencode); executor rules live in .pi/executor.md
 .claude/settings.strict.json optional hard git/--land denies for the main session
 .harness/hooks/git_guard.py  keeps @claude-executor off git state
 .claude/agents/planner.md    plan writer (single source for all planners)
