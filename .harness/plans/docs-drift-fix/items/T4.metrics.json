@@ -1,0 +1,18 @@
+{
+  "slug": "docs-drift-fix",
+  "task": "T4",
+  "result": "pass",
+  "attempts": 1,
+  "repairs": 0,
+  "exec_s": 16.5,
+  "accept_s": 0.7,
+  "retry_s": 0.0,
+  "tokens": {
+    "input": 13512,
+    "output": 2275,
+    "reasoning": 1098,
+    "cache_read": 191116,
+    "cache_write": 0,
+    "cost": 0.0
+  }
+}
