@@ -33,7 +33,7 @@ Subcommands are the forms used below; the old `--flag` forms (`--lint`, `--land`
 | `run_plan.py land <slug>` | no (you run it) | applies the worktree to your tree, removes it | 0 landed, 1 conflict or run in progress |
 | `python .harness/runner/watch.py <slug>` | no | nothing (follows the logs) | 0 |
 | `run_plan.py stats` | no | nothing | 0 |
-| `python .harness/selftest.py` | yes, one pi smoke plan | temp copy | 0 ok |
+| `python .harness/selftest.py` | yes, probes backends (`opencode`, `agy`, `claude`, `pi`), then runs a smoke plan with the first that answers | temp copy | 0 ok |
 | `python .harness/selftest.py --bench` | yes, pi and claude arms | `.harness/bench.csv` | 0 ok |
 | `python .harness/build_map.py [--check]` | no | repo map | 0 fresh |
 
@@ -43,8 +43,10 @@ Subcommands are the forms used below; the old `--flag` forms (`--lint`, `--land`
 |---|---|---|---|---|---|---|
 | `pi` | `pi-launcher.js -p` per task, `--session-id` | `opencode/deepseek-v4.1-flash` → `HARNESS_MODEL` / `--executor pi:<model>` | yes | allowed | cheap | pi |
 | `opencode` | one `opencode serve`, HTTP+SSE | same as pi | yes | allowed | cheap | opencode on PATH |
+| `opencode-agent` | `opencode serve` with `.opencode/agent/executor.md` subagent | same as pi | yes | allowed | cheap | opencode on PATH |
+| `agy` (alias `acp`) | one warm `agy acp`, JSON-RPC on stdio | `gemini-3.8-flash-high` → `--executor agy:<model>` | yes | allowed | varies | agy on PATH |
 | `claude` | `claude -p` per task, `--resume` | sonnet → `--executor claude:<model>` | yes | allowed | billed | claude CLI |
-
+| `agent:haiku` | main-session `@claude-executor` subagent (call 1 prepares worktree, call 2 grades) | haiku (default) | — | — | billed | Claude Code |
 | `llama` | pi with a throwaway `PI_CODING_AGENT_DIR` | the only model on the router → `HARNESS_LLAMA_MODEL` / `--executor llama:<model>` | yes | refused | free, local | running `llama-server` router |
 | `ollama` | pi with a throwaway `PI_CODING_AGENT_DIR` | the only model on the server → `HARNESS_OLLAMA_MODEL` / `--executor ollama:<model>` | yes | refused | free, local | running Ollama server |
 

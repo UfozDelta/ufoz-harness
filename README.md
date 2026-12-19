@@ -25,8 +25,8 @@ other projects (`npx ufoz-harness`).
 - **The expensive model only thinks.** On the staged benchmark that cut the bill 2–3x.
 - **Mistakes stay contained.** Each run gets its own git worktree, a task that touches a file
   outside its list fails, and no agent can commit. You land the result with one command.
-- **Nothing is locked in.** Claude Code, pi or opencode can be the main session; five executors
-  sit behind the same brief and the same checks.
+- **Nothing is locked in.** Claude Code, pi or opencode can be the main session; four backends plus
+  two subagent modes sit behind the same brief and the same checks.
 
 <img src="docs/bench-cost.svg" alt="Staged shop bench: pure Sonnet $3.39 in 13.6 min, harness + opencode $1.18 in 22.1 min, harness + pi $1.47 in 26.4 min" width="100%">
 
@@ -47,7 +47,7 @@ diff and commit. Needs Python 3, git and Node; see [Requirements](docs/REFERENCE
 
 ## How it works
 
-<img src="docs/harness-map.svg" alt="Harness map, top to bottom: decide, plan, run in a worktree through one of four executors, check with guards and acceptance, then land, fix or discard" width="100%">
+<img src="docs/harness-map.svg" alt="Harness map, top to bottom: decide, plan, run in a worktree through four backends plus two subagent modes, check with guards and acceptance, then land, fix or discard" width="100%">
 
 1. **Decide.** Agree on scope and success criteria.
 2. **Plan.** Claude writes a small plan, or `@planner` writes a larger one into
@@ -85,11 +85,12 @@ python .harness/run_plan.py land <slug>   # you
 pass. This is the mode the benchmarks measure, and the cheapest.
 
 ```
-python .harness/run_plan.py <slug> --executor pi   # or opencode, claude, local
+python .harness/run_plan.py <slug> --executor pi   # or opencode, opencode-agent, agy, claude, local
 python .harness/run_plan.py land <slug>
 ```
 
-Executors: `pi` (a cheap OpenCode Zen model), `opencode` (a warm `opencode serve`), `claude`
+Executors: `pi` (a cheap OpenCode Zen model), `opencode` (a warm `opencode serve`),
+`opencode-agent` (the `.opencode/agent/executor.md` subagent), `agy` (ACP), `claude`
 (`claude -p`, bills you), `local` (pi against your own llama.cpp or Ollama server, free and
 offline) and `agent:haiku` (the Claude mode above). Details in
 [Executors](docs/REFERENCE.md#executors).

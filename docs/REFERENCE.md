@@ -48,7 +48,7 @@ python .harness/run_plan.py land <slug>       # you
 
 ## How it works
 
-<img src="harness-map.svg" alt="Harness map, top to bottom: decide, plan, run in a worktree through one of four executors, check with guards and acceptance, then land, fix or discard" width="100%">
+<img src="harness-map.svg" alt="Harness map, top to bottom: decide, plan, run in a worktree through four backends plus two modes, check with guards and acceptance, then land, fix or discard" width="100%">
 
 ![Harness data flow](harness-flow.svg)
 
@@ -76,7 +76,7 @@ python .harness/run_plan.py <slug>
    │  per task, in order:
    │    lock unchanged?            else RESULT: lock-mismatch
    │    check fails before work?   else RESULT: check-invalid (the check proves nothing)
-   │    executor (pi / opencode / claude / local) does the brief
+   │    executor (pi / opencode / opencode-agent / agy / acp / claude / local) does the brief
    │    runner runs the check itself
    │    file touched outside the task's `files`?  → fail
    │    new @ts-ignore / @ts-nocheck / eslint-disable line?  → fail
@@ -101,8 +101,9 @@ you read the reports and the diff, then run --land. Nobody in this chain commits
      for TS tasks with TypeScript files). No full builds.
    - Never smoke-check `.ts` files by importing them through node: it leads the executor to
      `.ts`-extension imports that bundlers reject.
-   - Red-first is off by default, so lean smoke checks skip the prove-it-fails-first step
-     (see docs/ARCHITECTURE.md); opt a task in with `"red_first": true`.
+   - Red-first is on by default only for acceptance commands that call `checks/<name>.py`
+     (see docs/ARCHITECTURE.md); lean smoke checks skip the prove-it-fails-first step unless
+     opted in with `"red_first": true`.
    - `files` lists every file the task may touch, including generated ones.
    - The last task writes `SUMMARY.md`, runs the build if any and records `BUILD: pass` or
      `BUILD: fail <error>`; the build never fails the task.
@@ -139,7 +140,7 @@ Subcommands come first: `land`, `status`, `lint` and `relock-only` take a slug; 
 | `status <slug>` (alias `--status`) | task states, the first failure's tail and the next command; runs nothing |
 | `pending` (alias `--pending`) | list worktrees not landed yet; runs nothing |
 | `--no-window` | a real run opens a shared Windows Terminal window with a live tab (Windows only, on by default; this or `HARNESS_WINDOW=0` opts out) |
-| `--executor BACKEND[:MODEL]` | which executor writes the code, with an optional model: pi, opencode, opencode-agent, agy, claude, local, or `agent:haiku` (the `@claude-executor` agent; run twice, see Claude mode). Default `agent:haiku`; see [Executors](#executors) and [Requirements](#requirements) |
+| `--executor BACKEND[:MODEL]` | which executor writes the code, with an optional model: pi, opencode, opencode-agent, agy (alias acp), claude, local, or `agent:haiku` (the `@claude-executor` agent; run twice, see Claude mode). Default `agent:haiku`; see [Executors](#executors) and [Requirements](#requirements) |
 | `stats` (alias `--stats`) | cost and time totals (see [Test and measure](#test-and-measure)) |
 | `--timeout S` | per-task executor timeout, default 900 |
 | `--fresh` | a new executor session per task instead of one warm session for the plan |
@@ -152,12 +153,14 @@ Subcommands come first: `land`, `status`, `lint` and `relock-only` take a slug; 
 ## Executors
 
 All runner executors follow the same brief and guards; pick one with `--executor <name>`.
-pi, opencode and claude keep one warm session per plan (local too, since it is pi
-underneath). The main
+pi, opencode, opencode-agent, agy (alias acp) and claude keep one warm session per plan (local
+too, since it is pi underneath). The main
 session never writes code for delegable work, which keeps its context small and the bill low.
 
 - **pi**: writes code with `opencode/deepseek-v4.1-flash` (an OpenCode Zen model).
 - **opencode**: one warm `opencode serve` per run over HTTP+SSE, same model.
+- **opencode-agent**: runs the `.opencode/agent/executor.md` subagent over `opencode serve`, same model.
+- **agy** (alias **acp**): one warm `agy acp` process per plan over JSON-RPC on stdio; default model `gemini-3.8-flash-high`.
 - **claude**: `claude -p` per task; bills you; for comparisons. `--executor claude:<model>` defaults to
   sonnet (pi and opencode honor that flag too, each with its own default).
 
@@ -304,8 +307,8 @@ then scored on hidden tests, the seed's own tests and a tamper diff. `--plan-sou
   tree (`git ls-files -co --exclude-standard`, skipping deleted files and `bench/speed/`), not
   HEAD, and `staged.py` honors `HARNESS_ARM_LABEL`. Across 9 small/medium/large runs each, both
   passed 100%; pi's median was 15 s versus 38 s, with about 10x fewer input tokens and half the
-  tool calls. That is why pi became the default executor; opencode is back as an optional
-  executor (`--executor opencode`) for whole-task runs.
+  tool calls. `agent:haiku` is now the default executor; pi and opencode are optional runner
+  executors (`--executor pi`, `--executor opencode`).
 - `bench/verify/`: the verification matrix, orchestrator x planner x executor over the `small`
   fixture (27 cells at `--reps 3`; `verify.py`, `report.py` -> `RESULTS.md`). Each row records
   per-phase time, tokens, cache and cost, a `fail_reason`, hidden-test counts and the saved log
@@ -349,14 +352,14 @@ then scored on hidden tests, the seed's own tests and a tamper diff. `--plan-sou
 - Python 3 (stdlib only), git, Node (for pi), and a main session: Claude Code, pi or opencode.
 - pi installed with its `~/.pi/agent/bin/pi-launcher.js` (or `pi` on PATH), using
   `opencode/deepseek-v4.1-flash` by default. Override per run with `HARNESS_MODEL=provider/model`.
-- opencode on PATH for `--executor opencode`, the claude CLI for `--executor claude`.
+- opencode on PATH for `--executor opencode` / `opencode-agent`, agy on PATH for `--executor agy` / `acp`, the claude CLI for `--executor claude`.
 - For `--executor local`: either llama.cpp (`winget install ggml.llamacpp`) with a tool-calling
   GGUF, served as `llama-server --models-dir <dir> --jinja --port 8080` (the executor loads the
   model itself), or Ollama (`ollama serve`) with a tool-calling model (`ollama pull qwen3`,
   loaded on first use). A small model on CPU is slow and weak: Qwen3-1.7B ran the pipeline end
   to end but failed a one-function task (it garbled file paths).
 
-Full form: `--executor pi|claude|opencode|local` (`llama`/`ollama` are aliases; `agent:haiku` is the default).
+Full form: `--executor pi|claude|opencode|opencode-agent|agy|acp|local` (`llama`/`ollama` are aliases for local, `acp` for agy; `agent:haiku` is the default).
 
 ## Files
 
